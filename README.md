@@ -1,142 +1,165 @@
-# HC Universal v4.0
+# HC Universal v5.0 — Suite Clínica UCI 100% Local y Cifrada
 
-**Suite Clínica UCI 100% Local y Cifrada (HTTPS) · Anonimización Habeas Data / HIPAA Cero Fugas · Puente Multi-IA Sin Desconexiones (Aislamiento Estricto 2 Pestañas `App ↔ IA`) · Motor Hemodinámico Swan-Ganz Completo (44/44) · Auditoría Farmacológica Unificada por Gravedad · Windows, Linux y macOS**
-
-> **Versión oficial:** `v4.0` · **Dirección local cifrada:** `https://127.0.0.1:8443` · **Privacidad:** 100% local en tu equipo · **Cumplimiento:** Ley 1581/2012, Ley 23/1981, Resolución 1995/1999 y HIPAA Safe Harbor.
+> **Versión Oficial:** `v5.0` · **Paquete:** HC_Universal_v5.0_Publico.zip (carpeta `HC_Universal_v5.0_release/`) · **Dirección Local Cifrada:** `https://127.0.0.1:8443` · **Seguridad:** **0% RSA · TLS 1.3 Exclusivo · ECDSA P-384 / SHA-384 (180 días) · Bóveda AES-256-GCM / PBKDF2-SHA384 · Autoría PGP Ed25519 Incrustada · Instalación 100% Sin Root/Sudo/Admin** · **Cumplimiento Legal:** Ley 1581 de 2012 (Habeas Data), Ley 23 de 1981, Resolución 1995 de 1999 y HIPAA Safe Harbor.
 
 ---
 
-## ¿Qué es HC Universal v4.0?
+## ¿Qué es HC Universal v5.0?
 
-**HC Universal v4.0** automatiza la consolidación de historias clínicas extensas de UCI (incluso expedientes de 500+ páginas, PDFs protegidos, laboratorios, cultivos, imágenes, balances `.odt`/`.xlsx` y sábanas de monitoreo) protegiendo primero la identidad del paciente en tu propio computador antes de que cualquier dato pueda salir hacia una IA:
-
-1. **Anonimización Local Irreversible y Candado Habeas Data (HTTP 422):** elimina nombres, cédulas, historias, fechas de nacimiento, teléfonos, direcciones, correos, familiares, personal asistencial e instituciones antes de habilitar el envío a IA. Si detecta un solo residuo identificable, bloquea la salida automáticamente.
-2. **Puente Multi-IA Definitivo Sin Desconexiones (`v4.0`):** transfiere el archivo `.md` anonimizado en bloques seguros de 160 KB directamente entre **solo 2 pestañas** (`HC Universal ↔ tu IA`: Gemini, ChatGPT, Claude, DeepSeek, Perplexity, Grok, Copilot, Qwen, Mistral o Poe), dejando el resto de tus pestañas del navegador completamente restringidas e intactas.
-3. **Motor Hemodinámico Swan-Ganz (`SWANG GANZ.xlsx` 44/44):** extrae y sincroniza por hora las mediciones desde sábana horizontal, bloques verticales HIS o notas clínicas, calcula automáticamente las 30 variables hemodinámicas debajo de `¤Signos vitales:` (con blindaje post-IA anti-truncamiento) y envía la interpretación fisiopatológica + auditoría técnica al **Panel Verde**.
-4. **Auditoría Farmacológica Unificada por Gravedad (Panel Rojo):** un único box por medicamento, combinación o RAM ordenado por severidad (`CRÍTICO` → `ALTO` → `MAYOR` → `MODERADA`), combinando enfoque *Katzung PK/PD* (79 principios UCI + 36 reglas), *CIMA AEMPS* (sección 4.5), *Vademecum.es* y tu biblioteca local `referencias_farmaco/`.
-5. **Vigilancia Crítica UCI con Evolución Temporal (Panel Verde):** alerta sobre electrolitos, KDIGO, acidemia, lactato, transaminasas, coagulación, estudios críticos y cultivos, suprimiendo falsas alertas de laboratorios viejos que ya corrigieron.
+**HC Universal v5.0** es una aplicación local para médicos intensivistas y de hospitalización que consolida historias clínicas extensas (500+ páginas, laboratorios, cultivos, imágenes, balances de líquidos, Índice Vasopresor-Inotrópico VIS y monitoría Swan-Ganz de 30 variables) **sin enviar jamás datos identificables de pacientes a internet** (Candado Habeas Data HTTP 422). Todo corre dentro de tu propio computador y funciona en **Windows, Linux y macOS**, incluso en computadores hospitalarios **sin permisos de administrador, sin `sudo` y sin contraseña `root`**.
 
 ---
 
-## Guía de Instalación "Para Dummies" (Paso a Paso — 3 Minutos)
+## Guía Paso a Paso "Para Dummies" (Sin Conocimientos de Computador)
 
-No necesitas saber programar. Sigue únicamente los pasos de tu sistema operativo:
+Sigue estos pasos en orden exacto. No necesitas saber programar ni abrir configuraciones complicadas.
 
-### Paso 1 — Descargar los archivos desde GitHub Releases (`v4.0`)
+### Paso 1: Descargar y descomprimir
+1. Crea una carpeta limpia en tu Escritorio o en Documentos llamada **`HC_Universal_v5`**.
+2. Descarga **`HC_Universal_v5.0_Publico.zip`** desde la sección **Releases** de GitHub y guárdalo dentro de esa carpeta.
+3. Haz **clic derecho** sobre el archivo `.zip` → **Extraer todo...** (en Windows) o **Extraer aquí** (en Linux / macOS).
+4. Entra a la carpeta extraída (`HC_Universal_v5.0_release`). Verás los archivos listos para tu sistema operativo.
 
-Crea una carpeta vacía en tu computador (por ejemplo en el Escritorio o Documentos llamada `HC_Universal_v4.0`) y descarga dentro de ella:
-* Tu lanzador según tu sistema operativo:
-  * **Windows:** `HC_Universal_Windows.bat`
-  * **Linux:** `HC_Universal_Linux.sh` y `Iniciar_HC_Universal_Linux.desktop`
-  * **macOS:** `HC_Universal_Mac.command`
-* La extensión de tu navegador:
-  * **Brave / Chrome / Edge / Opera / Vivaldi:** `extension_puente_v4.0.zip`
-  * **Firefox / Zen / LibreWolf:** `extension_puente_firefox_v4.0.zip`
-* *(Opcional, para quitar el aviso amarillo de HTTPS local)* `certificados_tls_v4.0.zip`
+### Paso 2: Iniciar HC Universal v5.0 (elige SOLO tu sistema operativo)
 
----
+#### Si usas WINDOWS (Windows 10 / 11 — sin contraseña de administrador)
+1. Haz **doble clic** en **`HC_Universal_Windows.bat`**.
+2. Si Windows muestra una pantalla azul (*Windows protegió su PC / SmartScreen*), haz clic en **"Más información"** y luego en **"Ejecutar de todas formas"**.
+3. Verás una ventana negra trabajando del paso `[1/8]` al `[8/8]`. La primera vez tardará 1–3 minutos mientras instala automáticamente Python, dependencias, OCR local y Node.js portable **sin pedir permisos de administrador**.
+4. Cuando termine, se abrirá automáticamente tu navegador en **`https://127.0.0.1:8443`**. *(No cierres la ventana negra mientras trabajas; ciérrala solo cuando termines tu turno.)*
 
-### Paso 2 — Iniciar HC Universal v4.0 por primera vez
+#### Si usas LINUX (Ubuntu, Debian, Mint, Fedora, Arch — sin `sudo` / sin `root`)
+* **Opción A (doble clic gráfico):** haz doble clic en **`Iniciar_HC_Universal_Linux.desktop`** (si tu escritorio pregunta *"¿Permitir lanzar?"*, haz clic en **Permitir y lanzar**).
+* **Opción B (terminal en 2 comandos):** haz clic derecho dentro de la carpeta → **Abrir en una terminal**, y copia y pega esto:
+  ```bash
+  chmod +x HC_Universal_Linux.sh
+  ./HC_Universal_Linux.sh
+  ```
+* La primera vez instalará todo en espacio de usuario (`hc_universal/.venv`, `.node_runtime`, `.tools/nss` sin pedir `sudo`) y abrirá automáticamente **`https://127.0.0.1:8443`**.
 
-#### En Windows 10 / 11
-1. Haz **doble clic** en `HC_Universal_Windows.bat`.
-2. Si aparece la pantalla azul de *Windows Defender SmartScreen*, haz clic en **"Más información"** → **"Ejecutar de todas formas"**.
-3. El instalador verificará/instalará automáticamente Python 3.10+, creará su entorno aislado `.venv`, generará el certificado HTTPS local `RSA-4096 / SHA-512`, verificará el puerto `8443` (si está ocupado, reconstruye y reasigna otro puerto libre automáticamente) y **abrirá tu navegador** en `https://127.0.0.1:8443`.
-4. **No cierres la ventana negra** mientras estés usando la aplicación (al cerrar la ventana negra se apaga el servidor local).
+#### Si usas macOS (MacBook / iMac Apple Silicon M1–M4 o Intel — sin `sudo`)
+1. Haz **clic derecho** (o `Control + clic`) sobre **`HC_Universal_Mac.command`** → selecciona **Abrir** → confirma **Abrir**.
+   *(Si macOS bloquea el archivo por ser descargado de internet, abre Terminal en la carpeta y ejecuta una sola vez: `xattr -d com.apple.quarantine HC_Universal_Mac.command && chmod +x HC_Universal_Mac.command && ./HC_Universal_Mac.command`.)*
+2. Espera a que complete los pasos `[1/8]` a `[8/8]`; tu navegador se abrirá automáticamente en **`https://127.0.0.1:8443`**.
 
-#### En Linux (Ubuntu, Fedora, Mint, Debian, Arch, Pop!_OS)
-1. Haz clic derecho sobre `HC_Universal_Linux.sh` → **Propiedades** → **Permisos** → activa **"Permitir ejecutar el archivo como un programa"** (o en terminal: `chmod +x HC_Universal_Linux.sh Iniciar_HC_Universal_Linux.desktop`).
-2. Haz **doble clic** en `Iniciar_HC_Universal_Linux.desktop` (si tu escritorio pregunta, elige **"Confiar y lanzar"**) o ejecuta `./HC_Universal_Linux.sh` en una terminal.
-3. El script instala las librerías en su entorno local (compatible con PEP 668, sin dañar tu Python del sistema), registra un acceso directo en tu menú de aplicaciones y abre `https://127.0.0.1:8443`.
+### Paso 3: Activar el candado seguro verde HTTPS (solo se hace UNA vez)
+1. La primera vez que el navegador abra `https://127.0.0.1:8443`, puede mostrar *"Tu conexión no es privada"*. Haz clic en **Configuración avanzada** → **Continuar a 127.0.0.1 (no seguro)** solo esta primera vez para entrar.
+2. Ya dentro de HC Universal v5.0, baja hasta la barra inferior y haz clic en el botón verde **"Instalar / Verificar Certificado"**.
+3. Reinicia tu navegador (en Brave escribe `brave://restart` en la barra de direcciones y pulsa Enter). Al volver a entrar verás el **candado seguro** (TLS 1.3 + ECDSA P-384 / SHA-384).
+4. *(Si prefieres hacerlo con instalador aparte, descomprime **`certificados_tls_v5.0.zip`** y sigue su guía **`certificados_tls/README.md`**.)*
 
-#### En macOS (Apple Silicon M1–M4 e Intel)
-1. Haz clic derecho sobre `HC_Universal_Mac.command` → **Abrir** → confirma **Abrir** (la primera vez macOS pide confirmación por ser descargado de internet).
-2. Si macOS indica falta de permisos, abre **Terminal**, escribe `chmod +x ` (con espacio al final), arrastra `HC_Universal_Mac.command` dentro de la ventana y pulsa **Enter**. Luego haz doble clic.
-3. Se configurará todo automáticamente y abrirá `https://127.0.0.1:8443`.
+### Paso 4: Instalar la Extensión Puente v5.0 (para usar tu IA web abierta en 1 clic sin API Key)
+1. **Para Brave, Chrome, Edge, Opera o Vivaldi:**
+   - Descomprime **`extension_puente_v5.0.zip`** en una carpeta permanente (no la borres después).
+   - Escribe `brave://extensions` (o `chrome://extensions` / `edge://extensions`) en la barra de direcciones y pulsa Enter.
+   - Activa **Modo de desarrollador** (arriba a la derecha).
+   - Si tenías una versión anterior de Puente HC Universal, pulsa **Quitar**.
+   - Haz clic en **Cargar descomprimida** y elige la carpeta **`extension_puente`**.
+2. **Para Firefox, Zen Browser o LibreWolf (con Contenedores):**
+   - Descomprime **`extension_puente_firefox_v5.0.zip`**.
+   - Escribe `about:debugging#/runtime/this-firefox` → **Cargar complemento temporal** → selecciona `extension_puente_firefox/manifest.json`.
+3. Vuelve a `https://127.0.0.1:8443` y presiona **F5**. Abre tu IA (Gemini, ChatGPT, Claude, etc.) en otra pestaña del mismo navegador. ¡Todo listo!
 
----
-
-### Paso 3 — Quitar el aviso "Conexión no privada" (HTTPS Local — 1 sola vez)
-
-Al ser un servidor **100% local** (`127.0.0.1`), tu navegador no conoce todavía tu certificado raíz personal:
-* **Opción rápida (10 segundos):** en la pantalla de advertencia pulsa **Configuración avanzada** → **Continuar a 127.0.0.1 (sitio local)**.
-* **Opción definitiva (candado seguro permanente):**
-  1. Descomprime `certificados_tls_v4.0.zip`.
-  2. Dentro de HC Universal (en la barra inferior de la página) haz clic en **"Instalar / Verificar Certificado"** o ejecuta el script de tu sistema dentro de `certificados_tls/`:
-     * Windows: `Windows/Instalar_Certificado_Windows.bat`
-     * Linux: `Linux/instalar_certificado_linux.sh`
-     * macOS: `macOS/Instalar_Certificado_macOS.command`
-  3. Reinicia tu navegador. ¡Listo! Tendrás HTTPS local verificado con `RSA-4096 / SHA-512`.
-
----
-
-### Paso 4 — Instalar la Extensión Puente `v4.0` (Aislamiento Estricto `App ↔ IA`)
-
-> **Importante si vienes de v3.x:** primero **elimina** la versión anterior de la extensión antes de cargar la `v4.0`.
-
-#### En Brave / Chrome / Edge / Opera / Vivaldi
-1. Descomprime `extension_puente_v4.0.zip` en una carpeta fija (por ejemplo junto a tu lanzador).
-2. Abre en tu navegador `brave://extensions` (o `chrome://extensions` / `edge://extensions`).
-3. Activa el interruptor **"Modo de desarrollador"** (esquina superior derecha).
-4. Si tenías una versión vieja (`v3.x`), pulsa **Quitar / Eliminar**.
-5. Pulsa **"Cargar descomprimida"** y selecciona la carpeta `extension_puente` que acabas de descomprimir.
-6. Vuelve a la pestaña de **HC Universal (`https://127.0.0.1:8443`)** y pulsa **F5**.
-7. En el panel de IA pulsa **"Verificar / Conceder permisos (solo App ↔ IA)"**. Verás la barra verde:
-   > `Aislamiento 2-Pestañas OK (solo https://127.0.0.1/* <-> https://gemini.google.com/* · otras pestañas restringidas) · Portapapeles listo · Canal v4.0 sin desconexiones.`
-
-#### En Firefox / Zen / LibreWolf (con Contenedores)
-1. Descomprime `extension_puente_firefox_v4.0.zip`.
-2. Abre `about:debugging#/runtime/this-firefox` → **"Cargar complemento temporal..."** → elige el archivo `manifest.json` dentro de `extension_puente_firefox/`.
-3. Abre **HC Universal** y tu **IA** (ej. Gemini o ChatGPT) dentro del **mismo Contenedor**.
-4. Pulsa **"Verificar / Conceder permisos (solo App ↔ IA)"** y acepta acceso únicamente para esas 2 pestañas.
+### Paso 5: Usar HC Universal en tu turno UCI (resumen de 30 segundos)
+1. **Paso 1 en pantalla:** elige tu clínica y el rango de camas (ej. `UCI 1-24`) → pulsa **Iniciar Ronda**.
+2. **Paso 2 en pantalla:** selecciona una cama, arrastra la historia clínica / laboratorios / imágenes / balance (PDF, Word, Excel, fotos escaneadas o texto) y pulsa **Consolidar y Anonimizar**.
+3. Revisa que el semáforo indique **0 fugas de privacidad** y pulsa **Generar Historia Clínica** (o Evolución Día / Evolución Noche). Obtendrás el documento médico limpio + los dos paneles laterales de seguridad clínica (Farmacovigilancia en rojo y Hallazgos Críticos / Swan-Ganz / VIS en verde) sin contaminar la nota.
 
 ---
 
-### Paso 5 — Uso diario (Flujo clínico en 4 clics)
-1. **Paso 1:** Elige tu clínica y rango de camas (ej. `UCI 1-24`), o reanuda tu ronda guardada.
-2. **Paso 2:** Arrastra la Historia Clínica (`.pdf`) y anexos (laboratorios, cultivos, imágenes, medicamentos `.odt`/`.pdf`, balance de líquidos y sábana Swan-Ganz). Pulsa **Consolidar y Anonimizar**.
-3. **Paso 3:** Verifica el sello verde **AUDITORÍA HABEAS DATA APROBADA** y pulsa **Consolidar con IA** (o **Evolución Diurna** / **Evolución Nocturna**).
-4. **Paso 4:** Copia tu Historia Clínica limpia (`.txt`) o expórtala en `.docx` / `.rtf` / `.html` / `.txt`, y revisa las alertas exclusivas para el médico en el **Panel Rojo** (farmacovigilancia) y **Panel Verde** (vigilancia crítica y Swan-Ganz).
+## Solución Rápida de Problemas Comunes
+
+| Problema | Solución inmediata |
+| --- | --- |
+| *"La conexión no es privada"* al abrir por primera vez | Pulsa *Avanzado → Continuar*, luego haz clic en **Instalar / Verificar Certificado** en la barra inferior y reinicia el navegador (`brave://restart`). |
+| La extensión dice que hay una versión vieja | Ve a `brave://extensions` / `chrome://extensions`, pulsa **Quitar** en la versión anterior y carga la nueva carpeta `extension_puente` de `v5.0`. |
+| Windows bloquea el archivo `.bat` | Clic derecho sobre `HC_Universal_Windows.bat` → *Propiedades* → marca **Desbloquear** → *Aceptar* (o en SmartScreen: *Más información → Ejecutar de todas formas*). |
+| El equipo del hospital no tiene permisos de administrador / `sudo` | No hagas nada especial: `v5.0` descarga e instala Python, Node.js, `pypdfium2` y `certutil` automáticamente en tu carpeta de usuario sin pedir contraseñas. |
+| Quiero verificar que el programa realmente es auténtico | Haz clic en **"Auditoría Cripto"** en el pie de `https://127.0.0.1:8443` (`/api/v1/security/integrity`) y confirma el Key ID PGP **`B34A238E1948A05E`** y **0% RSA**. |
 
 ---
 
-## Verificación de Integridad (`SHA-256`) y Firma Criptográfica PGP
+## Paso a Paso para Verificar tus Descargas (Integridad SHA-256 / SHA-384 y Firma PGP)
 
-Todos los archivos oficiales del release `v4.0` incluyen su huella criptográfica en `SHA256SUMS.txt`:
+Verificar las descargas garantiza matemáticamente que nadie modificó el programa en el camino y que fue publicado únicamente por su autor oficial.
 
-| Archivo Oficial (`HC_Universal_v4.0_release/`) | SHA-256 |
-|---|---|
-| `HC_Universal_Windows.bat` | `02a874b1f9abfdbc0ccd7c358768a320aea275d1eb3129fe1d5a6f8bc46a0043` |
-| `HC_Universal_Linux.sh` | `3c3412bbfb93663d3c1e2060b6d4448cff610ab3d5fecf982d214b43a58f6190` |
-| `HC_Universal_Mac.command` | `3c3412bbfb93663d3c1e2060b6d4448cff610ab3d5fecf982d214b43a58f6190` |
-| `Iniciar_HC_Universal_Linux.desktop` | `02d5dfd4bcc17fee0bd94ddecbf8319bef610884566af11afed981ff386d4a7c` |
-| `certificados_tls_v4.0.zip` | `8a515c6a0c9c1960039cb5f6d58a81be344418abd413b89be856734adc396e5a` |
-| `extension_puente_v4.0.zip` | `31914bacd7e01d0ca15b89a3f09bdba5cb1a750fd1a7d70de40828169a282411` |
-| `extension_puente_firefox_v4.0.zip` | `5b8ef41757a0d5a0a79cd3924af6042c028a310e7d0b23bd1a8ef8a328459010` |
-| `PROMPT_ASISTENTE_MEDICO_v4.0.md` | `2a3038eda4d0ca16bcdd5c2cdc6757013d9eaac501078e40d34637c6fbbfefbc` |
-| `META_PROMPT_ACTUALIZAR_SKILL_v4.0.md` | `f76d7e448219257b2c5edd9a82e8fd43dac396089b684b9c0569ea0db91a51a5` |
-| `CHANGELOG_v4.0.md` | `34a8cc3e76ae32ad2d221ff767ec9af85a7644a815c0bfa78beee90b22fd4984` |
-| `LICENSE` | `6dfbe281ef339cf29c5f0bea6b966460bec464135909a93b7f16c86f1acf5de6` |
-| `.gitignore` | `763af79a7884b8738d106d9944f145384d696ec134107efd0df78d4eb8130d40` |
-| `hc_universal_pgp_public.asc` | `8fe573e9318209edbbc735c411efafdd0bed9e64ad4af14aa16182b6fe3493f4` |
+### 1. Verificar los hashes SHA-256 y SHA-384 (integridad de cada archivo)
 
-### Cómo verificar descargas (Linux / macOS / Windows PowerShell)
+* **En Windows (PowerShell):** abre PowerShell dentro de la carpeta descomprimida y ejecuta:
+  ```powershell
+  # Verificar un archivo específico (ejemplo el lanzador de Windows):
+  Get-FileHash .\HC_Universal_Windows.bat -Algorithm SHA256
+  Get-FileHash .\HC_Universal_Windows.bat -Algorithm SHA384
 
-```bash
-# Linux / macOS
-sha256sum -c SHA256SUMS.txt
+  # Verificar TODOS los archivos de SHA256SUMS.txt automáticamente:
+  Get-Content .\SHA256SUMS.txt | ForEach-Object {
+    $parts = $_ -split '  ', 2
+    $actual = (Get-FileHash -Path $parts[1] -Algorithm SHA256).Hash.ToLower()
+    if ($actual -eq $parts[0].ToLower()) { Write-Host "[OK] $($parts[1])" } else { Write-Host "[ERROR] $($parts[1])" }
+  }
+  ```
+* **En Linux (Terminal):** dentro de la carpeta descomprimida ejecuta:
+  ```bash
+  sha256sum -c SHA256SUMS.txt
+  sha384sum -c SHA384SUMS.txt
+  ```
+* **En macOS (Terminal):** dentro de la carpeta descomprimida ejecuta:
+  ```bash
+  shasum -a 256 -c SHA256SUMS.txt
+  shasum -a 384 -c SHA384SUMS.txt
+  ```
+Todos los archivos deben imprimir **`OK`**. Para verificar el archivo `.zip` completo antes de descomprimir, ejecuta `sha256sum HC_Universal_v5.0_Publico.zip` (o `Get-FileHash`) y compáralo con el hash publicado en GitHub Releases `v5.0`.
 
-# Importar clave pública PGP y verificar firma (cuando SHA256SUMS.txt.asc esté publicado en el release)
-gpg --import hc_universal_pgp_public.asc
-gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
-```
+### 2. Verificar la firma criptográfica PGP oficial del autor (Ed25519 — 0% RSA)
 
-```powershell
-# Windows (PowerShell)
-Get-FileHash .\HC_Universal_Windows.bat -Algorithm SHA256
-```
+* **En computador (Windows / Linux / macOS con GnuPG):**
+  ```bash
+  # 1. Importar la clave pública oficial del autor
+  gpg --import hc_universal_pgp_public.asc
 
-### Clave Pública PGP Oficial
+  # 2. Confirmar que la huella (fingerprint) coincide exactamente con:
+  #    7D7AA49B F49E6772 640E6805 B34A238E 1948A05E
+  gpg --fingerprint B34A238E1948A05E
+
+  # 3. Verificar la firma del manifiesto (usa .sig o .asc según el archivo descargado del Release)
+  gpg --verify SHA384SUMS.txt.sig SHA384SUMS.txt
+  gpg --verify SHA256SUMS.txt.sig SHA256SUMS.txt
+  ```
+  El resultado debe decir **`Good signature from "Npublic57 <h.pout003@passmail.com>"`** con la huella exacta `7D7AA49BF49E6772640E6805B34A238E1948A05E`.
+* **En iPhone / iPad (PGPony):** importa `hc_universal_pgp_public.asc` en PGPony; luego selecciona en Archivos tanto `SHA384SUMS.txt` como su firma `.sig`/`.asc` → **Compartir → PGPony** y confirma estado **Valid** con Key ID `B34A238E1948A05E`.
+
+---
+
+## Verificación de Integridad — SHA-256 y SHA-384 por Archivo
+
+| Archivo | SHA-256 | SHA-384 (prefijo) |
+| --- | --- | --- |
+| `HC_Universal_Windows.bat` | `b104ac441985604d9ada6d6d36a4d19c6c0bbfa373a73deb80e4491bfa197987` | `3c9d3c1f4dd2869040aea8101d6db2dc...` |
+| `HC_Universal_Linux.sh` | `078eef6cf54dfdb587bef0e6f395a6a7131a73574d60222e4c72e68fd308786a` | `3066b92dbc47b8ce9d08aff1a8ca257f...` |
+| `HC_Universal_Mac.command` | `078eef6cf54dfdb587bef0e6f395a6a7131a73574d60222e4c72e68fd308786a` | `3066b92dbc47b8ce9d08aff1a8ca257f...` |
+| `Iniciar_HC_Universal_Linux.desktop` | `c96c9e52e166b83eb42ca2dc25b04bbf2e1231f305d0eb3a5f6544145475c7c7` | `12155f957185a33775be77a842543710...` |
+| `certificados_tls_v5.0.zip` | `c464613d4ae74072ca21d2440dc4632b826362562983a53b18850023a0ceee56` | `d763b306732b4a30a1bcb1fb0547f5ef...` |
+| `extension_puente_v5.0.zip` | `e9afd7f938b47d33c74686ea08ce06203a86e78a20d1f347ecec5d4f0653e7b1` | `86e49518cece5d3e9376c417c5657ad7...` |
+| `extension_puente_firefox_v5.0.zip` | `d7c76c1cf14a37bcabb70f759c825e116a9dff273dfd842cc72cea708d4efd2d` | `24eb3335b312bfe53801aa35330c9c89...` |
+| `PROMPT_ASISTENTE_MEDICO_v5.0.md` | `0041c9a897baa076e8079d931a55369043916867843e517cfe816a9f310a2af8` | `71a13eff92ee49e9b9b1f35e9ffe21e3...` |
+| `META_PROMPT_ACTUALIZAR_SKILL_v5.0.md` | `0d6ff6a1b4518b6675002bf26f6264054be73907395cfc3d117617e22c03475d` | `a4adeb8a173c6bedb70bc794c3aa29ce...` |
+| `CHANGELOG.md` | `1bd1476b0b81aee0830ad74cf7ea2839bedd52c373ecbfd0b679fba54bbed3f0` | `f2a60bc7c0cb83bac1c4a48640a79a7f...` |
+| `firmar_release_pgp.sh` | `9ca69626d4f4a4b37c262291bc58265569263c758d49ff109473030d372f3755` | `b4ec7725997dd7952fa9ac184e128a2c...` |
+| `.gitignore` | `ba60412fb22e32b716cbb0d0608428cf5756fcde41ab49602461969a30048539` | `aec0ed2120dc2e72f3f480ef59047c60...` |
+| `LICENSE` | `5c37cc1f930e1d4e26fff3398f8e01ec2e611f535ea68f0017205d647aa7e285` | `83add0e5b3294ba5c907f9f8a185b094...` |
+| `hc_universal_pgp_public.asc` | `8fe573e9318209edbbc735c411efafdd0bed9e64ad4af14aa16182b6fe3493f4` | `34dd1411575c4e960fe89c69531da200...` |
+
+> Los hashes de `README.md`, `GITHUB_PUBLICACION_v5.0.md`, `SHA256SUMS.txt`, `SHA384SUMS.txt` y de las carpetas comprimidas completas (`HC_Universal_v5.0_Publico.zip` y `HC_Universal_v5.0_Completa.zip`) se encuentran verificados en `SHA256SUMS.txt`, `SHA384SUMS.txt` y en las Release Notes oficiales de GitHub `v5.0`.
+
+---
+
+## Clave Pública PGP Oficial (Ed25519 / Cv25519 — 0% RSA)
+
+- **Identidad:** `Npublic57 <h.pout003@passmail.com>`
+- **Algoritmo:** `Ed25519 (EdDSA) / Cv25519 (0% RSA)`
+- **Key ID:** `B34A238E1948A05E`
+- **Fingerprint:** `7D7AA49BF49E6772640E6805B34A238E1948A05E`
+- **SHA-256 de `hc_universal_pgp_public.asc`:** `8fe573e9318209edbbc735c411efafdd0bed9e64ad4af14aa16182b6fe3493f4`
 
 ```pgp
 -----BEGIN PGP PUBLIC KEY BLOCK-----
@@ -156,6 +179,6 @@ ghBZ/wAe0kGMe0kmWoD
 
 ---
 
-## Licencia
+## Licencia y Privacidad Clínica
 
-Distribuido bajo licencia **MIT** — consulta el archivo [`LICENSE`](./LICENSE) para los términos completos y el aviso clínico-regulatorio.
+Distribuido bajo licencia **MIT (2026)** — consulta `LICENSE`. **Nunca subas historias clínicas reales, PDFs de pacientes ni carpetas `hc_datos/` o `casos/` a GitHub** (protegido adicionalmente por `.gitignore`).
