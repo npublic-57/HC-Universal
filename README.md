@@ -138,13 +138,12 @@ Todos los archivos deben imprimir **`OK`**. Para verificar el archivo `.zip` com
 | `HC_Universal_Linux.sh` | `078eef6cf54dfdb587bef0e6f395a6a7131a73574d60222e4c72e68fd308786a` | `3066b92dbc47b8ce9d08aff1a8ca257f...` |
 | `HC_Universal_Mac.command` | `078eef6cf54dfdb587bef0e6f395a6a7131a73574d60222e4c72e68fd308786a` | `3066b92dbc47b8ce9d08aff1a8ca257f...` |
 | `Iniciar_HC_Universal_Linux.desktop` | `c96c9e52e166b83eb42ca2dc25b04bbf2e1231f305d0eb3a5f6544145475c7c7` | `12155f957185a33775be77a842543710...` |
-| `certificados_tls_v5.0.zip` | `c464613d4ae74072ca21d2440dc4632b826362562983a53b18850023a0ceee56` | `d763b306732b4a30a1bcb1fb0547f5ef...` |
+| `certificados_tls_v5.0.zip` | `7a002797b9e3e7361c01b9dddb4a63c79f43d3e4429ca787683a262f2f1a88a4` | `4ab1d8acf3173eaf42f085707ef701fb...` |
 | `extension_puente_v5.0.zip` | `e9afd7f938b47d33c74686ea08ce06203a86e78a20d1f347ecec5d4f0653e7b1` | `86e49518cece5d3e9376c417c5657ad7...` |
 | `extension_puente_firefox_v5.0.zip` | `d7c76c1cf14a37bcabb70f759c825e116a9dff273dfd842cc72cea708d4efd2d` | `24eb3335b312bfe53801aa35330c9c89...` |
 | `PROMPT_ASISTENTE_MEDICO_v5.0.md` | `0041c9a897baa076e8079d931a55369043916867843e517cfe816a9f310a2af8` | `71a13eff92ee49e9b9b1f35e9ffe21e3...` |
 | `META_PROMPT_ACTUALIZAR_SKILL_v5.0.md` | `0d6ff6a1b4518b6675002bf26f6264054be73907395cfc3d117617e22c03475d` | `a4adeb8a173c6bedb70bc794c3aa29ce...` |
-| `CHANGELOG.md` | `1bd1476b0b81aee0830ad74cf7ea2839bedd52c373ecbfd0b679fba54bbed3f0` | `f2a60bc7c0cb83bac1c4a48640a79a7f...` |
-| `firmar_release_pgp.sh` | `9ca69626d4f4a4b37c262291bc58265569263c758d49ff109473030d372f3755` | `b4ec7725997dd7952fa9ac184e128a2c...` |
+| `CHANGELOG.md` | `72cae515a6eef2478a4c0f68d9fab5ccccd24c2dee033cb6b4feb7d898eb9272` | `4cc3d5ceeb4d95854e734be59c58b896...` |
 | `.gitignore` | `ba60412fb22e32b716cbb0d0608428cf5756fcde41ab49602461969a30048539` | `aec0ed2120dc2e72f3f480ef59047c60...` |
 | `LICENSE` | `5c37cc1f930e1d4e26fff3398f8e01ec2e611f535ea68f0017205d647aa7e285` | `83add0e5b3294ba5c907f9f8a185b094...` |
 | `hc_universal_pgp_public.asc` | `8fe573e9318209edbbc735c411efafdd0bed9e64ad4af14aa16182b6fe3493f4` | `34dd1411575c4e960fe89c69531da200...` |
