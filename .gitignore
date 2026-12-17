@@ -1,0 +1,104 @@
+# ==============================================================================
+# HC UNIVERSAL v6.0 — BLINDAJE ESTRICTO DE PRIVACIDAD CLÍNICA (HABEAS DATA / HIPAA)
+# Prohibido versionar historias clínicas, PDFs, imágenes, llaves o datos locales
+# ==============================================================================
+
+# 1. Carpetas locales de ejecución, casos de pacientes y herramientas locales
+hc_universal/
+hc_datos/
+casos/
+archivo_rondas/
+historial_ia/
+referencias_farmaco/
+vault/
+.venv/
+venv/
+.pylibs/
+.node_tools/
+.node_runtime/
+.python_runtime/
+.tools/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 2. Datos clínicos generados, bóvedas cifradas y certificados privados locales
+estado_caso.json
+ronda_activa.json
+farmaco_cache.json
+historia_consolidada.md
+HC_ANON_*.md
+historia_final_ia.txt
+historia_*_ia.txt
+HC_*_ANON_*.txt
+ai_keys.enc
+*.hcenc
+*.hcvault
+*.kblob
+.hc_device_seed.bin
+certs/
+*.key
+*.crt
+*.cer
+*.pem
+*.p12
+*.pfx
+.active_url
+
+# 3. Documentos clínicos e imágenes de pacientes (NUNCA subir a GitHub)
+*.pdf
+*.doc
+*.docx
+*.docm
+*.dotx
+*.xls
+*.xlsx
+*.xlsm
+*.ods
+*.odt
+*.odp
+*.fodt
+*.fods
+*.fodp
+*.sxw
+*.sxc
+*.sxi
+*.ppt
+*.pptx
+*.pages
+*.numbers
+*.rtf
+*.rtfd
+*.webarchive
+*.eml
+*.mht
+*.mhtml
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.tif
+*.tiff
+*.gif
+*.heic
+*.heif
+*.avif
+*.csv
+*.tsv
+
+# 4. Carpetas descomprimidas de soporte y paquetes locales de compilación
+extension_puente/
+extension_puente_firefox/
+certificados_tls/
+*.zip
+
+# 5. Archivos temporales del sistema operativo y logs
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+hc_startup.log
+hc_server_errors.log
+hc_errors.log
