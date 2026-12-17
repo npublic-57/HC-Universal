@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 npublic-57 — HC Universal
+Copyright (c) 2026 Npublic57 (PGP Ed25519 Key ID: B34A238E1948A05E) — HC Universal v6.0
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -20,14 +20,22 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-================================================================================
-AVISO CLÍNICO, REGULATORIO Y DE PRIVACIDAD (HABEAS DATA / HIPAA SAFE HARBOR)
-================================================================================
-HC Universal v5.0 es una herramienta de apoyo documental y de anonimización
-estrictamente local diseñada para profesionales de la salud. NO sustituye el
-juicio clínico, el diagnóstico médico ni la prescripción terapéutica.
-Todo profesional usuario es responsable de revisar, validar y aprobar la
-historia clínica final y las alertas farmacológicas/hemodinámicas antes de
-incorporarlas a la historia clínica institucional oficial.
-Los autores no recopilan, transmiten ni almacenan datos personales ni historias
-clínicas de pacientes.
+==============================================================================
+AVISO CLÍNICO, REGULATORIO Y MÉDICO-LEGAL (USO PROFESIONAL EN SALUD — v6.0)
+==============================================================================
+1. Naturaleza del software: HC Universal v6.0 es exclusivamente una herramienta
+   de apoyo documental local, anonimización previa y vigilancia clínica auxiliar.
+   NO constituye un dispositivo médico autónomo, NO emite diagnósticos definitivos,
+   NO prescribe tratamientos y NO sustituye el juicio clínico ni el examen físico
+   directo en cabecera del médico tratante.
+2. Responsabilidad clínica y aval obligatorio (Human-in-the-Loop): toda historia
+   clínica, evolución diurna/nocturna, cálculo hemodinámico (Swan-Ganz, VIS, MBE),
+   alerta farmacológica y entrega de turno SBAR debe ser revisada, verificada contra
+   las fuentes originales y aprobada explícitamente mediante Aval Final por el
+   profesional de salud habilitado antes de incorporarse a la historia clínica
+   institucional (EHR/HIS).
+3. Protección de datos personales y normativa aplicable: el usuario es responsable
+   del cumplimiento de la normativa local vigente (Ley 1581 de 2012 — Habeas Data,
+   Ley 23 de 1981 — Ética Médica, Resolución 1995 de 1999 — Historia Clínica en
+   Colombia, y HIPAA Safe Harbor según jurisdicción) y de no subir nunca carpetas
+   hc_datos/, PDFs clínicos, respaldos .hcvault ni datos de pacientes a repositorios.

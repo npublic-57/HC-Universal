@@ -1,4 +1,101 @@
-# Historial Oficial de Versiones — HC Universal (v0.0 → v5.0)
+# Historial Oficial de Versiones — HC Universal (v0.0 → v6.0)
+
+## v6.0 (Release Mayor GitHub — Auditoría Integral 360°: Seguridad, Privacidad, Clínica, Farmacología, Administrativa y Médico-Legal · Bóveda Cifrada Total Argon2id + AES-256-GCM · Entrega de Turno SBAR Individual y Multi-Paciente · Sello Intrínseco PGP Ed25519 · Suite Forense 65/65 PASS)
+
+### 1. Remediación Integral de Auditoría de Seguridad y Criptografía (0% RSA)
+- **Defensa contra Inyección de Fórmulas (OWASP CSV/TSV Injection):** en la exportación de la Tabla SBAR multi-paciente (`.tsv` y portapapeles para Excel / LibreOffice Calc), toda celda que inicie con `=`, `+`, `-` o `@` queda neutralizada de forma segura para impedir ejecución de fórmulas al abrir en hojas de cálculo.
+- **Cabecera `Content-Security-Policy` (CSP) estricta en interfaz HTML:** restringe orígenes de scripts, estilos, imágenes, conexiones y marcos (`frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'`), complementando `HSTS`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`, `Permissions-Policy` y filtro anti-CSRF/DNS-Rebinding (HTTP 403).
+- **Protección anti-fuerza bruta en Bóveda (`HTTP 429`):** `/api/v1/vault/unlock` incorpora contador progresivo y bloqueo temporal (30 s tras 5 intentos fallidos), con reinicio automático al desbloquear correctamente.
+- **Sello Intrínseco de Autoría PGP Ed25519 en Código (`OFFICIAL_AUTHOR_INTRINSIC_SEAL_SHA384`):** vincula criptográficamente con `HMAC-SHA384` la clave pública oficial Ed25519 (`B34A238E1948A05E` / `7D7AA49BF49E6772640E6805B34A238E1948A05E`), la versión `6.0` y los manifiestos `INTEGRITY_SHA384.json` de ambas extensiones, verificable en tiempo real en `/api/v1/security/integrity` (junto al digest del servidor vinculado a la clave pública).
+- **Bóveda Cifrada Total (`hc_datos/`) compatible en 3 SO (Windows, Linux y macOS sin root/admin):** 3 modos verificados (**PC Propio sin recordar clave**, **Clave Maestra Argon2id 64 MiB**, **Turno Efímero anti-apagón con QR de Continuidad**), nombres 100% anónimos en disco (`.hcenc`), retrocompatibilidad transparente de lectura para bóvedas anteriores, respaldo `.hcvault` (SHA-384) y carga directa de casos previos.
+
+### 2. Remediación de Auditoría de Privacidad (Habeas Data / HIPAA Safe Harbor)
+- **SBAR Blindado con Redacción Completa + Candado Habeas Data (`HTTP 422`):** tanto la entrega individual como la Tabla SBAR de todos los pacientes ahora cruzan el contexto completo de redacción (`nombre_paciente`, `cc_paciente`, `hospital`, `docs_paciente`, `personal_detectado`), eliminan nombres de clínica y médicos, y pasan auditoría `_auditar_privacidad_markdown()` antes de emitirse.
+- **Logs locales libres de PHI (`hc_errors.log`):** `_registrar_error_servidor_local()` anonimiza automáticamente mensajes y *tracebacks* antes de escribir en disco, aplica permisos `0600` y rota/limpia el archivo al superar 512 KB.
+
+### 3. Remediación de Auditoría Médico-Legal, Clínica, Farmacológica y Administrativa
+- **Aviso Médico-Legal permanente en la interfaz y `LICENSE` reforzada:** deja explícito el cumplimiento de Ley 1581/2012, Ley 23/1981, Resolución 1995/1999 y HIPAA Safe Harbor, y el principio *Human-in-the-Loop* (apoyo documental que no sustituye el criterio ni el aval final del médico tratante), sin contaminar jamás la nota pegada en el HIS.
+- **Trazabilidad inmutable de Aval (`aval_audit_trail`):** cada aprobación en `POST /api/v1/ai/approve-document` registra fecha/hora, hash SHA-256 del documento avalado, conteo de órdenes avaladas/no avaladas, medicamentos suspendidos y confirmación de 0 fugas dentro del expediente cifrado.
+- **Consolidación 100% `v6.0` (0 referencias a versiones previas fuera de `CHANGELOG.md`) y Suite Forense ampliada a 65/65 escenarios PASS.**
+
+## v5.6 (Entrega de Turno SBAR · S Situación · B Información/Antecedentes · A Evaluación · R Recomendación · Sin Logo de Clínica ni Nombre de Médico · Suite Forense 61/61 PASS)
+
+- **Cuadro de Entrega de Turno SBAR (`S · B · A · R`):** resume el estado clínico para entregar a otro compañero con **S** (qué tiene el paciente y por qué está aquí), **B** (principalmente antecedentes), **A** (qué se hizo, qué mejoró y cómo evolucionó) y **R** (qué hace falta por hacer y cosas importantes para entregar).
+- **Anonimización sin logo ni médico:** excluye por diseño logo/nombre de clínica y nombres de médicos, con generación local inmediata (`POST /api/v1/ai/sbar-handover`), refinamiento con IA (`entrega_turno`), tabla visual, copia directa y exportación `.txt` / `.docx` / `.html`.
+
+## v5.5 (Bóveda Cifrada Total para `hc_datos/` · 0% RSA · Argon2id 64 MiB + AES-256-GCM AEAD/AAD · Nombres 100% Anónimos en Disco · Llavero Nativo del SO Sin Contraseña en PC Propio · Turno Efímero Anti-Apagón con QR de Continuidad · Bloqueo Rápido `Ctrl+Shift+L` · Respaldo Cifrado `.hcvault` · Suite Forense 60/60 PASS)
+
+### 1. Cifrado Real Total en Reposo (`hc_datos/` — Envelope Encryption 0% RSA)
+- **Argon2id (OWASP #1: 64 MiB, 3 iteraciones, 4 hilos) + AES-256-GCM (AEAD + AAD):** cada archivo clínico (`estado_caso.json`, `historia_consolidada.md`, `bitacora_turno.md`, `borrador_pre_aval.txt`, `historia_final_ia.txt`, `evolucion_nocturna.txt`, `historial_ia/*`, `ronda_activa.json`, `farmaco_cache.json` y llaves IA unificadas) se cifra individualmente en formato `.hcenc` con nonce CSPRNG de 96 bits distinto en cada escritura y AAD ligado al identificador de bóveda y ruta lógica.
+- **Cero fuga de nombres/cédulas en disco duro:** las carpetas de hospital, fecha, cama y paciente viven únicamente dentro del índice cifrado (`vault_index.hcenc`). En disco solo existen `vault_header.hcenc`, `vault_index.hcenc` y `vault/c_<id>/f_<hash>.hcenc`. Dentro de la interfaz web se conserva intacta la vista organizada **Hospital + Fecha → Camas/Pacientes**.
+- **Cero texto plano en envío a IA y exportaciones:** `HC_ANON_*.md` y `HC_ANON_*_EVO_NOCHE.md` ya nunca se escriben en claro en disco cuando la bóveda está activa; `.docx`, `.rtf`, `.html` y `.txt` se generan 100% en memoria (`io.BytesIO`).
+
+### 2. Tres Modos de Uso Sin Complejizar el Flujo Clínico
+- **Modo 1 — PC Propio (Sin recordar clave — Recomendado):** sella una llave aleatoria de 256 bits en el **Llavero nativo del SO** fuera de `hc_datos/` (**Windows DPAPI**, **macOS Keychain**, **Linux Secret Service**). Entras sin escribir contraseñas en tu equipo, mientras `hc_datos/` permanece 100% ilegible si alguien copia la carpeta o roba la USB.
+- **Modo 2 — Bóveda con Clave Maestra (PC o USB portable):** derivación **Argon2id (64 MiB)** con rotación instantánea de clave maestra sin recifrar pacientes.
+- **Modo 3 — Turno Efímero (PC Público en UCI) con Continuidad Anti-Apagón:** llave aleatoria de 256 bits solo en RAM. Si se cierra o bloquea el navegador no pierdes nada (el servidor conserva la clave en RAM y guarda atómicamente en `.hcenc`). Genera un **QR de Continuidad (`HC55-TURNO-...`)** opcional que nunca se escribe en el disco del PC público para recuperar el 100% tras un corte de energía; al pulsar **Finalizar turno y destruir datos**, sobrescribe con ceros y elimina permanentemente todos los `.hcenc`.
+
+### 3. Bloqueo Rápido, QR Offline Puro, Respaldo `.hcvault` y Migración 1-Clic
+- **Bloqueo manual + botón rápido (`Ctrl+Shift+L`):** sobrescribe con ceros la DEK en RAM, limpia el DOM clínico y bloquea los endpoints clínicos con **HTTP 423 Locked**.
+- **Generador QR ISO/IEC 18004 100% puro en Python → SVG offline** para **QR de Recuperación (`HC55-REC-...`)** y **QR de Continuidad (`HC55-TURNO-...`)**, verificados con decodificación exacta por `OpenCV QRCodeDetector`.
+- **Respaldo cifrado portátil (`.hcvault`)** con manifiesto SHA-384 y protección anti-zip-slip + **migración 1-clic** de casos previos sin cifrar con verificación round-trip antes de destrucción segura.
+- **Suite forense ampliada a 60/60 escenarios 100% PASS.**
+
+## v5.4 *(Flujo Clínico Pre-Aval → Editor Pantalla Completa → Checklist Interactivo del Plan Conectado a Alertas + Reconciliación Farmacológica Inteligente Cero Falsos Positivos + Suite Forense 56/56 PASS)*
+- **Flujo clínico Pre-Aval → Aval Final (`POST /api/v1/ai/approve-document`, `modo_pre_aval` en `/api/v1/ai/import-response`):**
+  - Las notas generadas por IA ingresan primero en estado **`PRE-AVAL`** (`borrador_pre_aval.txt`) con banner de revisión médica para editarlas antes de sellarlas oficialmente.
+  - Al pulsar **Aprobar y Dar Aval Final**, se guarda el documento oficial (`historia_final_ia.txt` + `historial_ia/` + `historia_consolidada.md`), convirtiéndose en la base oficial de la cama para la tarde/noche (re-editable y re-avalable en cualquier momento).
+- **Editor Clínico Pantalla Completa integrado (Windows, Linux y macOS):**
+  - Gestor de texto a pantalla completa dentro de la propia app (`hcFullscreenEditorModal`, `Esc` para salir) con salto rápido a las 19 secciones clínicas, **Buscar y Reemplazar**, ajuste de tamaño de fuente (`A-`/`A+`), botón **Normalizar HIS**, contador de palabras/líneas y **Checklist Rápido del Plan** acoplado a la derecha.
+- **Checklist Interactivo del Plan de Manejo conectado a los paneles laterales y a la Ronda Noche (`POST /api/v1/ai/recalc-plan-alerts`):**
+  - Permite marcar/desmarcar aval (`[✓]`/`[ ]`), editar, quitar o agregar órdenes al Plan de Manejo.
+  - Al aprobar la suspensión/retiro de fármacos (ej. claritromicina/quetiapina por QTc o metoprolol), se eliminan en tiempo real sus alertas del Panel Rojo y las vigilancias obsoletas del Panel Verde.
+  - Al rechazar (desmarcar) una orden sugerida (ej. reposición de potasio), se elimina del Plan final, se registra en `plan_decisiones.no_avaladas` y se inyecta explícitamente en la evolución nocturna como conducta no ejecutada.
+- **Corrección forense total de alertas falsas y claridad clínica:**
+  - **Fin al falso positivo de plaquetas por fechas (`16/12/2026` → `16k`):** `_extraer_valores_num_regex()` rechaza números de fechas, horas, calibres (`16 French`), medidas (`mm`/`cm`) y órdenes pendientes.
+  - **Fin a la auto-colisión `Valsartán + Sacubitril/Valsartán`:** `_detectar_farmacos_katzung()` enmascara la combinación fija antes de buscar valsartán independiente.
+  - **Reconciliación cronológica real de medicamentos activos:** `_extraer_medicamentos_suspendidos()` + `_extraer_texto_medicamentos_activos()` leen `Medicamentos Actuales UCI` + `Bitácora Cronológica del Turno`, excluyen `Antecedentes Farmacológicos` y purgan todo fármaco marcado como eliminado/suspendido (ej. `Metoprolol eliminado`, `Valsartán + Sacubitril eliminado del kardex`).
+  - **Deduplicación inteligente de tarjetas DDI (`_deduplicar_interacciones_farmaco`):** fusiona parejas repetidas (ej. doble tarjeta de `Metoprolol + Bisoprolol`) en una sola tarjeta con enlaces Vademecum/CIMA.
+  - **Explicación clara de puntajes/siglas clínicas:** detalla **puntaje 4T** para trombocitopenia inducida por heparina (Trombocitopenia, Tiempo tras heparina, Trombosis, oTras causas; 0–2 pts c/u; ≥ 4 pts obliga a suspender heparina), **PRIS**, **DILI** y **criterios de Hunter**.
+  - **Blindaje adicional de sustentadores en `Diagnósticos`:** conserva con `+ ` prefijos como `Administración de`, `Globo vesical`, `Descenso de`, `Pérdida involuntaria`, `Evacuación de` bajo su diagnóstico padre.
+- **Suite forense ampliada a 56/56 escenarios 100% PASS.**
+
+## v5.3 *(Bitácora Cronológica del Turno Persistente para Evolución Nocturna: Registro Progresivo de Eventos Clínicos, Medicamentos, Procedimientos, Laboratorios e Imágenes en PDF o Texto durante el Día + Integración Automática en Ronda Noche + Suite Forense 55/55 PASS)*
+- **Bitácora Cronológica del Turno (`POST /api/v1/night/events/add`, `GET /api/v1/night/events`, `POST /api/v1/night/events/delete`):**
+  - Permite ir guardando a lo largo del día, por cama, cada novedad relevante que ocurre en el paciente (por ejemplo: *hace fibrilación auricular*, *se administra amiodarona*, *requiere marcapasos*, *laboratorios de las 14:00 en PDF o texto copiado*, *ecocardiograma en PDF o texto*, *requirió intubación orotraqueal*, balances o interconsultas).
+  - Cada registro acepta texto libre, hora opcional (`HH:MM`, o automática del reloj), categoría clínica (8 tipos) y múltiples archivos adjuntos (PDF/OCR, Word, Excel, imágenes o texto), con atajo **`Ctrl+Enter`** para guardar al instante.
+  - Valida clínica, cama y paciente (`HTTP 409`), anonimiza texto y nombres de archivo con el motor forense del caso, aplica **Candado Habeas Data (`HTTP 422`)**, recalcula en el acto las alertas de los paneles laterales (Farmacovigilancia rojo + Hallazgos Críticos verde) y guarda la bitácora en `estado_caso.json` para sobrevivir cierres de navegador, cambios de cama y reanudaciones de ronda (`_escanear_casos_ronda`).
+- **Integración automática en la Evolución Nocturna (`ai_prepare_night_evolution`):**
+  - Al llegar la noche, basta pulsar **Generar evolución nocturna**: el servidor inyecta automáticamente en orden cronológico todos los eventos guardados durante el día bajo `## BITÁCORA CRONOLÓGICA DE EVENTOS DEL DÍA GUARDADOS EN EL TURNO (MÁXIMA PRIORIDAD CLÍNICA)` dentro de `HC_ANON_<TAG>_EVO_NOCHE.md`, alimentando además el motor VIS, Swan-Ganz, Panel Computacional UCI y la Decisión Autónoma MBE (estancia y exámenes mañana).
+- **Sincronización directa en la Historia Clínica Local (`.md`):** cada evento guardado o eliminado actualiza inmediatamente en orden cronológico tanto **`bitacora_turno.md`** como la sección **`## Bitácora Cronológica del Turno (Eventos del Día)`** dentro de **`historia_consolidada.md`** (y se preserva intacta al anexar documentos o recrear el `.md`), para enviar todo junto a la IA con una sola orden en la noche.
+- **Organización jerárquica local por Hospital y Fecha (`hc_datos/casos/<SIGLA_HOSPITAL>_<DD-MM-YYYY>/<PACIENTE>/`):** crea automáticamente una carpeta por institución y fecha (ej. `CLA_16-12-2026/`, `Angiosur_16-12-2026/`) y dentro aloja las carpetas de cada paciente, manteniendo retrocompatibilidad total con carpetas planas heredadas y bloqueo estricto anti-path-traversal (`..`, `\`, profundidad `> 2`).
+- **Suite forense ampliada a 55/55 escenarios 100% PASS.**
+
+## v5.2 *(Corrección Crítica de Extensión Puente Multi-IA: Fin al Falso Rechazo de Versión y Apertura de Ventana Vacía + Constante Única `EXPECTED_EXT_VERSION` + `noPopupFallback` + Suite Forense 53/53 PASS)*
+- **Causa raíz localizada y corregida definitivamente en el Puente Multi-IA (`HTML_PAGE` ↔ Extensión):**
+  - En `v4.6–v5.1`, cinco comparaciones literales dentro del JavaScript de `HTML_PAGE` (`bridgeExtVersion !== "4.5"`) quedaron congeladas en `"4.5"`, lo que provocaba que al cargar la extensión oficial `v5.1` el navegador la rechazara falsamente como "desactualizada" (`legacyExt`), abortara el envío antes de ejecutar `RUN_AI_JOB`, cayera al `catch` de respaldo abriendo una ventana/pestaña nueva (`abrirVentanaSesionUnica`) y no adjuntara ni la historia `.md` ni pegara las instrucciones.
+  - Se unificó toda la verificación bajo una única constante **`const EXPECTED_EXT_VERSION = "5.2";`** en perfecta sincronía con `APP_VERSION`, `manifest.json`, `background.js` y `hc_page_bridge.js`.
+- **Protección contra aperturas inesperadas de ventana y endurecimiento de `tabs.create`:**
+  - Los errores de versión o permisos (`legacyExt`, `PERMISSIONS_MISSING`, `strictTwoTabIsolated === false`) ahora marcan `noPopupFallback = true`, mostrando el aviso exacto en rojo sin abrir pestañas/ventanas en blanco inesperadas.
+  - `background.js` protege `chrome.tabs.create` con reintento automático sin `cookieStoreId` si un motor Chromium rechaza esa propiedad.
+- **Nuevo escenario forense #53 (`test_suite_v5_2.py` — 53/53 PASS):**
+  - Verifica estrictamente que `EXPECTED_EXT_VERSION == APP_VERSION == manifest.json["version"] == background.js EXT_VERSION == hc_page_bridge.js EXT_VERSION`, que no exista ninguna versión literal vieja (`"4.5"`, `"4.6"`, `"5.0"`, `"5.1"`) en la lógica del puente de `HTML_PAGE`, y que `noPopupFallback` impida abrir ventanas en blanco ante fallas de versión/permisos.
+
+## v5.1 *(Rumbo a v6.0 — Nuevo Estándar Clínico de Reporte de Signos Vitales, Glucometrías y Tendencias de Laboratorios + Normalizador Determinista Post-IA Python/JS + Suite Forense 52/52 PASS)*
+- **Nuevo estándar de `¤Signos vitales:` (último primero, rango mínimo–máximo entre paréntesis):**
+  - Formato actualizado en todos los prompts (`consolidador_uci`, `evolucion_dia`, `PROMPT_ASISTENTE_MEDICO_v5.1.md`, `META_PROMPT_ACTUALIZAR_SKILL_v5.1.md`):
+    `¤Signos vitales: Temperatura 36,2°C // Frecuencia cardíaca 62 latidos por minuto (54–69) // Presión arterial 132/71 mmHg (100–144/42–86), media 91 mmHg (68–103) // Frecuencia respiratoria 25 respiraciones por minuto (13–25) // Saturación de oxígeno 94% (80–99%)`.
+- **Nuevo estándar de `Glucometrías` (consistente con signos vitales):**
+  - Último valor primero y rango mínimo–máximo entre paréntesis: `Glucometría 136 mg/dL (90–148)`.
+- **Nuevo estándar de `Paraclínicos y Laboratorios` (más actual SIEMPRE primero + tendencia relevante hasta máximo 3 días previos):**
+  - El laboratorio más actual SIEMPRE va primero con su unidad (prohibido dejar el valor actual dentro del paréntesis).
+  - Los resultados antiguos van entre paréntesis **únicamente si existe tendencia clínicamente relevante** y con un **máximo de 3 días previos** separados por guion (ej. `Leucocitos 8.170/mm³ (7.420-6.545-5.432)` o `Hematocrito 59% (53%)`).
+  - Cuando conviene especificar la fecha de un previo dentro del paréntesis, se usan llaves sin duplicar paréntesis: `Leucocitos 8.170/mm³ (7.420/mm³ {14/12/2026})`.
+  - Para laboratorios antiguos (sin toma hoy) o no diarios, se mantiene limpio: `Proteínas totales 6,51 g/dL (14/12/2026)`, `Creatinina 0,65 mg/dL (13/12/2026)`.
+- **Blindaje determinista post-IA (paridad 100% Python ↔ JavaScript):**
+  - Nuevas funciones `_normalizar_signos_vitales_y_glucometrias_v51()` (en `_formatear_txt_clinico_limpio()`) y `normalizarSignosVitalesYGlucometriasV51()` (en `limpiarTextoPlanoHC()`) que convierten automáticamente cualquier salida heredada en formato `mín–máx (último)` al nuevo formato `último (mín–máx)` y unifican paréntesis dobles `(previo) (DD/MM/YYYY)` en `(previo {DD/MM/YYYY})`.
+- **Conserva intacta toda la arquitectura de seguridad v5.0:** 0% RSA, TLS 1.3 exclusivo, ECDSA P-384 / SHA-384, PGP Ed25519 incrustado, bóveda AES-256-GCM / PBKDF2-SHA384, extensión cero fugas solo RAM e instalación 100% sin root/sudo/admin.
+- **Suite forense ampliada a 52/52 escenarios 100% PASS.**
 
 ## v5.0 *(Release Mayor GitHub — Criptografía Perfecta 0% RSA · TLS 1.3 Exclusivo + ECDSA P-384 / SHA-384 + Autoría PGP Ed25519 Incrustada en Código y Extensiones + Bóveda AES-256-GCM / PBKDF2-SHA384 + Instalación 100% Sin Root/Sudo/Admin en Windows, Linux y macOS + Documentación "Para Dummies" en Todas las Carpetas + Suite Forense 51/51 PASS)*
 - **Consolidación Mayor `v5.0` sin referencias heredadas:**
