@@ -1,5 +1,5 @@
 # ==============================================================================
-# HC UNIVERSAL v6.0 — BLINDAJE ESTRICTO DE PRIVACIDAD CLÍNICA (HABEAS DATA / HIPAA)
+# HC UNIVERSAL v7.0 — BLINDAJE ESTRICTO DE PRIVACIDAD CLÍNICA (HABEAS DATA / HIPAA)
 # Prohibido versionar historias clínicas, PDFs, imágenes, llaves o datos locales
 # ==============================================================================
 
@@ -10,7 +10,6 @@ casos/
 archivo_rondas/
 historial_ia/
 referencias_farmaco/
-vault/
 .venv/
 venv/
 .pylibs/
@@ -32,10 +31,11 @@ historia_final_ia.txt
 historia_*_ia.txt
 HC_*_ANON_*.txt
 ai_keys.enc
-*.hcenc
+vault_index.hcenc
+vault_header.hcenc
+vault/
 *.hcvault
-*.kblob
-.hc_device_seed.bin
+*.hcenc
 certs/
 *.key
 *.crt
@@ -102,3 +102,6 @@ desktop.ini
 hc_startup.log
 hc_server_errors.log
 hc_errors.log
+
+*.kblob
+.hc_device_seed.bin
