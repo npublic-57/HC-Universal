@@ -129,7 +129,7 @@ python3 test_suite_v7_0.py
 | `.gitignore` | `d5eec0ab947751c23a8e13695ec6bb145797f3f69f6a05a29a0eeacbcd789222` | `4c10cb1b1807b8d4ca105630ca96e15f...` |
 | `LICENSE` | `a4da6a83e2876e53991d3bda5a79561641031d046d513ede217e98ae2a023d3c` | `ce62ecbd69dc7204d8984ab9682b9453...` |
 | `hc_universal_pgp_public.asc` | `8fe573e9318209edbbc735c411efafdd0bed9e64ad4af14aa16182b6fe3493f4` | `34dd1411575c4e960fe89c69531da200...` |
-| `GITHUB_PUBLICACION_v7.0.md` | `ff14106cc0158f0bd43758c08c4062a956572534f93da027fb3bb670ef8bda12` | `6ea4b10c583548443310314957f9f106...` |
+| `GITHUB_PUBLICACION_v7.0.md` | `80fd31ae8ea28aeba6832d0741882c650fbb93c78e310b3dce2a9cbb6e4d029a` | `b46711dc547a05e3e7e620297d1491b8...` |
 
 ### Clave Pública PGP Oficial (Ed25519 / Cv25519 — 0% RSA)
 - **Identidad:** `Npublic57 <h.pout003@passmail.com>`
