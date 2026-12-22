@@ -1,0 +1,102 @@
+{
+  "schema": "hc-universal-manifest/1.0",
+  "version": "8.0",
+  "package_kind": "publico",
+  "forensic_suite": "220/220 PASS",
+  "crypto_policy": "0% RSA · TLS 1.3 ONLY · ECDSA P-384 / SHA-384 · Argon2id + AES-256-GCM · Ed25519 PGP",
+  "author_pgp_key_id": "B34A238E1948A05E",
+  "author_pgp_fingerprint": "7D7AA49BF49E6772640E6805B34A238E1948A05E",
+  "intrinsic_seal_sha384": "1595ed15d3f2ac85c346a454435b6b34681e2df8b09a6b41ddd64f24b338967079e2e18ce32e50d5a33f0769d3666c4f",
+  "files": {
+    "HC_Universal_Windows.bat": {
+      "size_bytes": 2191757,
+      "sha256": "bdd1f0a46293e032f72b887c600b0306e680cd96aa19de7025a61f1cbd6fae3f",
+      "sha384": "f6adf530f5b46bb8a64f26cd871136576b2346266f7a1d8db0e1ef6e45198b3c79c499b97cd6cc1150fc95eac1b54e1a"
+    },
+    "HC_Universal_Linux.sh": {
+      "size_bytes": 2164960,
+      "sha256": "5d3c12e916f117eba3c8c78e796bf24edb06fb4ca797d2b8d11ec65308bdc395",
+      "sha384": "92d0077a24501897ca9c6e0c2a6031c3a3f6159c49a9e5e56c77051c291aec5302f658a119bc35af66419909b751f7e9"
+    },
+    "HC_Universal_Mac.command": {
+      "size_bytes": 2164960,
+      "sha256": "5d3c12e916f117eba3c8c78e796bf24edb06fb4ca797d2b8d11ec65308bdc395",
+      "sha384": "92d0077a24501897ca9c6e0c2a6031c3a3f6159c49a9e5e56c77051c291aec5302f658a119bc35af66419909b751f7e9"
+    },
+    "Iniciar_HC_Universal_Linux.desktop": {
+      "size_bytes": 565,
+      "sha256": "b597ec7968cd94e7dcbbcefbd5c733fdd11343da02b60973a1a5880044392b9a",
+      "sha384": "95f4796afd00764a838b5c5e324e09da6de651e15cab3b6da093247b018ce64ea9571198c116dd325fad48e2feed9ed5"
+    },
+    "Actualizar_HC_Universal_Windows.bat": {
+      "size_bytes": 2184932,
+      "sha256": "3849af489fff34fdfab812a6dfbec0dfde4b61cfb374acade2464fc2a1284ffd",
+      "sha384": "5705ee136f89e7a89ad5a6dd98acabe2b1b4505cd52966fdbf11721082c203b7807b5efae3b84dbdc138f48422976288"
+    },
+    "Actualizar_HC_Universal_Linux.sh": {
+      "size_bytes": 2150057,
+      "sha256": "fcd8633b517caf0e9699e26fcafb8341e601b1af5dec169ee89a609b1eedf1b6",
+      "sha384": "22cb2c76279c045d05b6d48522406f26a0a1256ed448c90d985d3ad3f17d723c31035d501676b52d6058560a987dcbf2"
+    },
+    "Actualizar_HC_Universal_Mac.command": {
+      "size_bytes": 2150057,
+      "sha256": "fcd8633b517caf0e9699e26fcafb8341e601b1af5dec169ee89a609b1eedf1b6",
+      "sha384": "22cb2c76279c045d05b6d48522406f26a0a1256ed448c90d985d3ad3f17d723c31035d501676b52d6058560a987dcbf2"
+    },
+    "certificados_tls_v8.0.zip": {
+      "size_bytes": 16373,
+      "sha256": "1bb47440d20df29f426d8d02b20c8e8ea58610470993965f10e37bf686e9b41d",
+      "sha384": "89c69c5e6ab0e532eff3dd5a2d3003df17415797e09411203fc1f798453ec9c14fdced4d7a24c64e23230f1574b8cd23"
+    },
+    "extension_puente_v8.0.zip": {
+      "size_bytes": 30136,
+      "sha256": "afefd601bd52d179f402459a0802eb68327f4935b080c39499098bf44e979d23",
+      "sha384": "7fe258efc9e7b86b7bd3e84da8d2cd189afaecff38a64724ae2ba16905b2dc9eca7944c76e3f3a033c2881747f2d9786"
+    },
+    "extension_puente_firefox_v8.0.zip": {
+      "size_bytes": 30352,
+      "sha256": "1adcdfb506e979be118ea043888c86091b4a0bfc0944882470eb65602b7181ae",
+      "sha384": "d07021af004800a64185f845c838e00c177d23b3bacee5ef02e12e431ede292846d24f92be845e38ed52a8df5fc2d6fc"
+    },
+    "PROMPT_ASISTENTE_MEDICO_v8.0.md": {
+      "size_bytes": 55920,
+      "sha256": "725bedca7906b1ad9a73600cdbe275b874105ffebdb52faf813d32f23ec78cb0",
+      "sha384": "775e520ff5bd628c7f77048cd0b5ef32b3df515a874c7dceafb4623dc1e5607f18dd3b6800c509a1e74ee76802561478"
+    },
+    "META_PROMPT_ACTUALIZAR_SKILL_v8.0.md": {
+      "size_bytes": 59283,
+      "sha256": "790c8d5fd7976a922944bee30b8f1a782ec7abf6c7fd29de3ce012eafc54c7d3",
+      "sha384": "194b9534259fc3b1f997535461c57d4e7013d121b6d7c6eab3a9f928025e1f00213fafc5dec5e333f9ab808a4ef80677"
+    },
+    "CHANGELOG.md": {
+      "size_bytes": 186347,
+      "sha256": "2e2a5da5d2788457edaf3b8726a25e011ed842cbd2a8a479a8e427a52037cc6a",
+      "sha384": "530902e03f96e176a379b332396897c10121ba6287e7081f451b6b6adb2f87b2c90292a15e178c98178879f9ef179525"
+    },
+    ".gitignore": {
+      "size_bytes": 1683,
+      "sha256": "f6e10fe1f8aa54abd5b1e703eba8996a97d4f6e5f059274797be24fecf52b9a2",
+      "sha384": "17e0abfeea9c74bb01f1a5618468dc2d7015d24fd6539f2e0723b8cadb4495bb8c675191d35e4ab98e6eaa1b4542cc4f"
+    },
+    "LICENSE": {
+      "size_bytes": 2617,
+      "sha256": "d7bf5b21e09b5c0c4d30f49fff586ad4df632f787dc05da1af9ab02ca73ee091",
+      "sha384": "926d5408c0282ebcc3d1ee8342bdc19209e5a9670155e83f652da64f49b1cb60915f289fdf762edd8d7b5418c1bc4c96"
+    },
+    "hc_universal_pgp_public.asc": {
+      "size_bytes": 612,
+      "sha256": "8fe573e9318209edbbc735c411efafdd0bed9e64ad4af14aa16182b6fe3493f4",
+      "sha384": "34dd1411575c4e960fe89c69531da200145a8d72d51cc19d02716059714f0133ee6e0d0f6b18f9a7af81c7837d807e9d"
+    },
+    "GITHUB_PUBLICACION_v8.0.md": {
+      "size_bytes": 12733,
+      "sha256": "3dfb4e3308f886aa282ef2de6c1e5024b6788ee2b3fbc998b0064213eca617fa",
+      "sha384": "6c44e54f24ccabfd475707fbc614d55b449f118a333ecf08de36de5911a6ba23211dcd8a789835ed9598da53cd984dd0"
+    },
+    "README.md": {
+      "size_bytes": 13025,
+      "sha256": "ae51e55dded8e92b0b238744c62b04b832acc24f2fbfc3d129e57c3aa652ce60",
+      "sha384": "c0fb2f0b90e5ac9417d1b2255847abd0246035a88d94e655a596405013597f60169c2cbe7e946940c0f89cbf8a6fd7ef"
+    }
+  }
+}

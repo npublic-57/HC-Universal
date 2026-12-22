@@ -1,8 +1,35 @@
 # Historial Oficial de Versiones — HC Universal (v0.0 → v8.0)
 
-## v8.0 — Versión Mayor Modular: Inteligencia Clínica Longitudinal Offline, ISBAR Institucional `.xlsx`, Tablero Global y Ed25519 (202/202 PASS)
+## v8.0 (Latest) — Rediseño Integral de Interfaz Clínica Pro + Balance Nocturno Configurable por Cama (220/220 PASS)
+- **Rediseño Integral de Interfaz Clínica Pro (`11_ui_html.py`):**
+  - **Dock Fijo Superior de Camas (`#hcStickyBedDock`):** elimina el título redundante *"Paso 2 — Interfaz por cama"* y coloca los hipervínculos de todas las camas (`#camaTabs`) siempre visibles en la parte superior junto a `Buscar (Ctrl+K)`, `Buzón`, `Tablero Ronda`, selector de turno `Día/Noche` y `Paneles: ON/OFF`, con ajuste dinámico automático bajo la barra principal (`ResizeObserver`).
+  - **Divisor Compacto «Pacientes trasladados» (`#hcTransferredDivider`):** píldora discreta `#btnOpenTransferredTab` justo debajo de las camas actuando como divisor visual limpio antes del encabezado propio de la cama activa, acompañada de la clínica local (`#lblClinica`) y el sello de `Anonimización total activa`.
+  - **Encabezado Propio de la Cama Activa (`#hcBedHeroBar`) + Barra de Salto Rápido (`#hcWorkspaceZoneNav`):** identifica la cama activa con acciones diferenciadas por color/forma (`Abrir carpeta`, `Permitir otra cama`, `Liberar cama`) y botones de salto instantáneo entre zonas (`Carga manual`, `Markdown e IA`, `Documento Día`, `Noche y Balance`, `Longitudinal`, `Nota Adicional`) + `Contraer paneles` / `Expandir todos` para trabajar sin desplazamientos largos.
+  - **Semáforo Clínico 8/8 Siempre Visible (`#quickFoldersStrip`):** `HC`, `1. Medicamentos`, `2. Imágenes`, `3. Procedimientos`, `4. Laboratorios`, `5. Cultivos`, `6. Balance` y `7. Otros` permanentemente visibles debajo del encabezado de cama.
+  - **Semáforo Carpeta → Markdown Colapsable (`#mdCoverageCollapse`):** replegable y ubicado justo antes de la carga manual (`#manualUploadAccordion`), reflejando en tiempo real el color de estado (`verde`/`ámbar`/`rojo`) incluso colapsado.
+  - **Espacio de Trabajo 100% Colapsable y Limpio:** cada flujo principal es un panel `<details>` independiente con codificación semántica (`#secMdAndAiV80`, `#secDayDocV80`, `#secNightV80`, `#secLongitudinalV80`, `#secExtraNotesV80`), más sub-acordeones colapsables para datos complementarios e importación externa (`#subAccFollowupV80`, `#subAccImportV80`).
+  - **Higiene Total de Interfaz:** **0 emojis**, **0 coloquialismos (`1-clic`)**, **0 tooltips genéricos**, **100% de botones, selectores e inputs horarios con explicación clínica en hover**, HTML balanceado y `node --check` 100% limpio.
+- **Balance de Líquidos Nocturno Configurable por Cama (`05_clinical_extractors.py` + `POST /api/v1/night-balance/config`):**
+  - Hora de inicio del balance del día predeterminada en **`07:00 AM`**, ahora libremente modificable por cama (`<input id="nightBalStartHour" type="time">` + accesos rápidos `07:00`, `10:00`, `11:00`, `15:00`, `19:00`) para calcular con exactitud horas reales (con minutos) y gasto urinario (`mL/kg/h`) en ingresos tardíos a UCI.
+  - Persistencia cifrada por cama en `estado_caso.json` / Bóveda AES-256-GCM, sincronización automática al cambiar de cama o reanudar ronda, y uso inmediato tanto en Bitácora del Turno como en Evolución Nocturna.
+- **Hereda íntegramente `v7.8` (5 Horizontes) y `v7.9` (5 Accesos Rápidos Cero Subcarpetas):** arquitectura modular de 13 módulos (`hc_universal_src/`), Inteligencia Longitudinal SOFA/ΔSOFA/Na+/PROA/SVG offline, ISBAR `.xlsx` institucional fiel a `ENTREGA_UCI_2.xlsx`, Tablero Global, Buzón Único, Modo Cama Plana, Dropzone/`Ctrl+V`, `Ctrl+K`, Captura HIS Web, verificación Ed25519 real (0% RSA), CSP3 Nonce y **220/220 escenarios forenses PASS** en CI Git SHA-256.
+
+## v7.9 — Cero Subcarpetas: Buzón Único, Modo Cama Plana, Dropzone Global + Ctrl+V, Buscador Ctrl+K y Captura 1-Clic HIS Web (212/212 PASS)
+- **Característica #1 — Buzón Único del Turno (`Buzon_HC/` + Bandeja 1-Clic · `10b_quick_access_v81.py`):**
+  - Carpeta única `Buzon_HC/` auto-creada en cada ronda (y vinculación opcional de `Descargas` filtrando solo archivos nuevos). Auto-enruta archivos por coincidencia exacta de documento/nombre de paciente activo o cama explícita y clasifica la categoría clínica por contenido real. Los archivos ambiguos jamás se mezclan: pasan a bandeja 1-clic (`POST /api/v1/inbox/{scan,assign,dismiss}`).
+- **Característica #2 — Dropzone Global en Toda la Ventana + `Ctrl+V` Inteligente (`POST /api/v1/quick-capture/ingest`):**
+  - Arrastra 1 o múltiples archivos en cualquier parte de `https://127.0.0.1:8443` o presiona `Ctrl+V` (texto clínico o pantallazo PNG) sobre la cama activa sin elegir subcarpeta ni abrir el Explorador. Guardia Forense obligatoria (`HTTP 409` ante discrepancia de paciente/cama).
+- **Característica #3 — Modo Cama Plana Inteligente + Rama Activa (`Dia`/`Noche`):**
+  - Soltar un archivo directamente en la raíz de `UCI XX/` lo auto-clasifica por contenido real y lo organiza automáticamente en `<rama_activa>/<Categoría>/` según `#shiftBranchSelectV81`.
+- **Característica #4 — Accesibilidad Instantánea (`Abrir carpeta`, `Buscar Ctrl+K`, `Reasignar 1-Clic`):**
+  - Botón `Abrir carpeta` (`POST /api/v1/ronda/open-folder` con protección anti-path-traversal `HTTP 400`), buscador global instantáneo `Ctrl+K` (`GET /api/v1/ronda/quick-search`, **0% PHI** en snippets), y tira de últimos archivos recibidos con reasignación en 1 clic (`POST /api/v1/quick-capture/reassign`).
+- **Característica #5 — Envío 1-Clic desde HIS Web (Extensión Puente `v7.9` Chromium & Firefox, paridad 7/7):**
+  - Añade permisos mínimos `contextMenus` + `activeTab` (0 `<all_urls>`, 0 portapapeles), menú clic derecho (*«HC Universal: Enviar texto seleccionado / página clínica actual a cama activa»*) y botón en popup `#btnSendHisActiveTab`. Entrega segura vía `HC_HIS_CAPTURE_DELIVER` → `HIS_WEB_CAPTURE` con **Guardia Forense `HTTP 409`** y re-sellado PGP Ed25519.
+- **Arquitectura Modular (`13` módulos en `hc_universal_src/`):** suma `10b_quick_access_v81.py`, reensamblado bit a bit por `build_hc_universal_v7_9.py` y certificado con **212/212 escenarios forenses PASS** en local y GitHub Actions CI (Git SHA-256).
+
+## v7.8 — Versión Mayor Modular: Inteligencia Clínica Longitudinal Offline, ISBAR Institucional `.xlsx`, Tablero Global y Ed25519 (202/202 PASS)
 - **Horizonte 2 — Arquitectura Modular (`hc_universal_src/` → Monolito Portable):**
-  - Código fuente dividido en **12 módulos limpios** (`01_core_security.py` a `12_watcher_and_api.py`) ensamblados automáticamente por `build_hc_universal_v8_0.py` en `hc_server_v8_0.py`, los 4 lanzadores autocontenidos y los 3 actualizadores In-Place (0% PowerShell Bypass, 0 root, 0% RSA).
+  - Código fuente dividido en **12 módulos limpios** (`01_core_security.py` a `12_watcher_and_api.py`) ensamblados automáticamente por `build_hc_universal_v7_8.py` en `hc_server_v7_8.py`, los 4 lanzadores autocontenidos y los 3 actualizadores In-Place (0% PowerShell Bypass, 0 root, 0% RSA).
 - **Horizonte 3 — Inteligencia Clínica Longitudinal 100% Offline (`09_longitudinal_v8.py` + `POST /api/v1/clinical/longitudinal`):**
   - Motor determinístico **SOFA y ΔSOFA** (6 dominios con transparencia de dominios disponibles y alerta Sepsis-3 `ΔSOFA >= +2` en Panel Verde).
   - **Alerta de Velocidad de Corrección de Sodio (`Na+`):** detecta `ΔNa+ > 8 mmol/L` (ALTO) y `> 10 mmol/L` (CRÍTICO, riesgo de desmielinización osmótica).
