@@ -82,9 +82,9 @@ Guía exacta de copiar y pegar en cada pantalla de GitHub para publicar **HC Uni
 | `LICENSE` | `d7bf5b21e09b5c0c4d30f49fff586ad4df632f787dc05da1af9ab02ca73ee091` |
 | `hc_universal_pgp_public.asc` | `8fe573e9318209edbbc735c411efafdd0bed9e64ad4af14aa16182b6fe3493f4` |
 | `hc_server_v8_0.py` | `682355597204975f819867f3c8976844a8184671dc8912d1d00489f069ccd2fd` |
-| `build_hc_universal_v8_0.py` | `c7a9a5f57ea06f43497eb5b677fc7fd73b74e0e0893ec5f0138aad91e1349a55` |
+| `build_hc_universal_v8_0.py` | `bdc44959501020d0564a074cc7b492ebdfd74c78fce870d1c43d7d3424a542e2` |
 | `test_suite_v8_0.py` | `3cccf6d6968dafcfb85c29ca5c789baae966552f5bd009b1d05e5b86c71e23f2` |
-| `.github/workflows/ci.yml` | `8a1897afaba42809b8a247b20466a9a1739756a87d00996d0318863e7823323f` |
+| `.github/workflows/ci.yml` | `d909e42f4ca8584e5570919a836a102dedee4f4aac45c6921752ee59f31a1ff2` |
 | `.gitattributes` | `1b57cb6c8684493c04165bac5ba3f2a3f978c834e9e60b41965a21db76ba9195` |
 | `requirements.txt` | `02952f0deaf5b996e898ae3beda0326f0d97ef94d402a96cd56c9cd1aab6db7f` |
 | `hc_universal_src/01_core_security.py` | `e60827d06f6e109dcd59104d5236559fd2735f0de6c743b41d53f75d79fcefae` |
