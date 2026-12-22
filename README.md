@@ -1,7 +1,7 @@
-# HC Universal v7.0 — Suite Clínica UCI 100% Local, Cifrada y Auditada
+# HC Universal v8.0 — Suite Clínica UCI 100% Local, Cifrada y Auditada
 
-- **Versión Oficial:** `v7.0` (Release Mayor Certificado 360° · **95/95 pruebas forenses PASS**)
-- **Paquete:** ``HC_Universal_v7.0_Publico.zip` (`HC_Universal_v7.0_release/`)`
+- **Versión Oficial:** `v8.0` (Release Mayor Certificado 360° · **202/202 pruebas forenses PASS**)
+- **Paquete:** `HC_Universal_v8.0_Publico.zip` (`HC_Universal_v8.0_release/`)
 - **Dirección Local Cifrada:** `https://127.0.0.1:8443`
 - **Criptografía (0% RSA):** TLS 1.3 exclusivo · ECDSA P-384 / SHA-384 (180 días) · Bóveda Total `vault/` con Argon2id (64 MiB) + AES-256-GCM (AEAD/AAD) · Respaldos Incrementales `.hcvault` Delta · Autoría PGP Ed25519 + Sello Intrínseco HMAC-SHA384
 - **Arranque Dual Sin Permisos Especiales:** 100% funcional en Windows, Linux y macOS sin administrador, sin `sudo`, sin `root` y sin PowerShell Bypass (auto-detección **Modo Corporativo / Hospitalario** vs. **Modo PC Personal**)
@@ -9,15 +9,15 @@
 
 ---
 
-## ¿Qué es HC Universal v7.0?
+## ¿Qué es HC Universal v8.0?
 
-**HC Universal v7.0** es una suite clínica 100% local para médicos de cuidado intensivo (UCI) y hospitalización diseñada para trabajar con **cero exposición de datos de pacientes**:
+**HC Universal v8.0** es una suite clínica 100% local para médicos de cuidado intensivo (UCI) y hospitalización diseñada para trabajar con **cero exposición de datos de pacientes**:
 
 1. **Privacidad Híbrida 100% Local (3 Capas):** consolida historias clínicas extensas (500+ páginas, laboratorios, imágenes, cultivos, balances, monitoría Swan-Ganz de 30 variables e Índice Vasopresor-Inotrópico VIS) ocultando automáticamente datos del paciente, acompañantes en prosa libre, clínica y personal antes de usar cualquier IA (lista blanca de epónimos médicos + Candado Habeas Data `HTTP 422`).
 2. **Separación Blindada `casos/` vs. `vault/` + Respaldos `.hcvault` Delta:** mantiene tus archivos crudos offline intactos en `hc_datos/casos/` (jamás salen a internet ni entran a Git) y cifra todo el estado clínico en `vault/` con nombres anónimos en disco, 3 modos de bóveda y sincronización incremental cifrada (`.hcvault` delta AEAD con rechazo inmediato ante alteración).
 3. **Motores Clínicos y Farmacovigilancia en Tiempo Real:** verificación fuente-vs-borrador para Swan-Ganz (`<= 24 h` y detección dinámica de ECMO VA), cálculo VIS (Gaies) estricto por cláusula, aislamiento total por cama (`targetCama` / `alertsSeq`) en los Boxes Rojo (Farmacovigilancia) y Verde (Hallazgos Críticos), Bitácora Cronológica del Turno, Pre-Aval / Editor Pantalla Completa / Checklist Interactivo del Plan y **Entrega de Turno SBAR** individual o multi-paciente lista para Excel, LibreOffice o LibreWolf.
 
-> **Aviso Médico-Legal:** HC Universal v7.0 es una herramienta de apoyo documental y vigilancia clínica. No diagnostica, no prescribe y no sustituye el criterio ni el examen en cabecera del médico tratante.
+> **Aviso Médico-Legal:** HC Universal v8.0 es una herramienta de apoyo documental y vigilancia clínica. No diagnostica, no prescribe y no sustituye el criterio ni el examen en cabecera del médico tratante.
 
 ---
 
@@ -26,13 +26,13 @@
 No necesitas saber programar ni pedir claves de administrador al área de sistemas.
 
 ### Paso 1 — Descargar y Descomprimir
-1. Crea una carpeta limpia en tu Escritorio o en Documentos llamada `HC_Universal_v7`.
-2. Descarga **`HC_Universal_v7.0_Publico.zip`** desde la sección **Releases** y guárdalo dentro de esa carpeta.
+1. Crea una carpeta limpia en tu Escritorio o en Documentos llamada `HC_Universal_v8`.
+2. Descarga **`HC_Universal_v8.0_Publico.zip`** desde la sección **Releases** y guárdalo dentro de esa carpeta.
 3. Descomprímelo:
    - **Windows:** clic derecho sobre el `.zip` → **Extraer todo...** → **Extraer**.
    - **Linux:** clic derecho sobre el `.zip` → **Extraer aquí**.
    - **macOS:** haz doble clic sobre el `.zip`.
-4. Abre la carpeta extraída (`HC_Universal_v7.0_release`).
+4. Abre la carpeta extraída (`HC_Universal_v8.0_release`).
 
 ### Paso 2 — Abrir el Programa (elige tu computador)
 
@@ -69,9 +69,9 @@ La primera vez que entres, elige tu modo en 1 clic:
 - **Turno Efímero (PC público de UCI):** llave solo en RAM + **QR de Continuidad anti-apagón**. Al finalizar tu turno pulsa **Finalizar turno y destruir datos**.
 - **Bloqueo instantáneo al levantarte:** pulsa **Bloquear** o presiona **`Ctrl + Shift + L`**.
 
-### Paso 5 — Instalar la Extensión Puente v7.0 (para tu IA web en 1 clic)
-- **Brave / Chrome / Edge / Opera / Vivaldi:** descomprime `extension_puente_v7.0.zip` en una carpeta fija → abre `brave://extensions` (o `chrome://extensions`) → activa **Modo de desarrollador** → quita versiones anteriores → pulsa **Cargar descomprimida** y elige `extension_puente`.
-- **Firefox / Zen / LibreWolf:** descomprime `extension_puente_firefox_v7.0.zip` → abre `about:debugging#/runtime/this-firefox` → **Cargar complemento temporal** → elige `extension_puente_firefox/manifest.json`.
+### Paso 5 — Instalar la Extensión Puente v8.0 (para tu IA web en 1 clic)
+- **Brave / Chrome / Edge / Opera / Vivaldi:** descomprime `extension_puente_v8.0.zip` en una carpeta fija → abre `brave://extensions` (o `chrome://extensions`) → activa **Modo de desarrollador** → quita versiones anteriores → pulsa **Cargar descomprimida** y elige `extension_puente`.
+- **Firefox / Zen / LibreWolf:** descomprime `extension_puente_firefox_v8.0.zip` → abre `about:debugging#/runtime/this-firefox` → **Cargar complemento temporal** → elige `extension_puente_firefox/manifest.json`.
 - Regresa a `https://127.0.0.1:8443` y presiona `Ctrl + F5`.
 
 ### Paso 6 — Uso en Ronda UCI (4 pasos)
@@ -84,14 +84,14 @@ La primera vez que entres, elige tu modo en 1 clic:
 
 ## Reconstrucción, Empaquetado y Auditoría Forense (Carpeta Completa)
 
-`HC_Universal_v7.0_Completa.zip` incluye el código fuente íntegro (`hc_server_v7_0.py`), el compilador reproducible (`build_hc_universal_v7_0.py`), la suite forense de **95 escenarios** (`test_suite_v7_0.py`), `.gitattributes` y el workflow de CI (`.github/workflows/ci.yml`):
+`HC_Universal_v8.0_Completa.zip` incluye el código fuente íntegro (`hc_server_v8_0.py`), el compilador reproducible (`build_hc_universal_v8_0.py`), la suite forense de **168 escenarios** (`test_suite_v8_0.py`), `.gitattributes` y el workflow de CI (`.github/workflows/ci.yml`):
 
 ```bash
 sha256sum -c SHA256SUMS.txt
 sha384sum -c SHA384SUMS.txt
-python3 -m py_compile hc_server_v7_0.py build_hc_universal_v7_0.py test_suite_v7_0.py
-PYTHONPATH=. python3 test_suite_v7_0.py
-python3 build_hc_universal_v7_0.py --package
+python3 -m py_compile hc_server_v8_0.py build_hc_universal_v8_0.py test_suite_v8_0.py
+PYTHONPATH=. python3 test_suite_v8_0.py
+python3 build_hc_universal_v8_0.py --package
 ```
 
 ---
@@ -112,28 +112,31 @@ python3 build_hc_universal_v7_0.py --package
    *(En iPhone con **PGPony**: importa `hc_universal_pgp_public.asc`, selecciona `SHA384SUMS.txt` y su firma `.sig`/`.asc` → Compartir → PGPony → confirma **Valid** con huella `7D7AA49BF49E6772640E6805B34A238E1948A05E`.)*
 3. **Verificación en vivo:** abre **Auditoría Cripto** en `https://127.0.0.1:8443` (`/api/v1/security/integrity`) y confirma `ok: true`, `crypto_rsa_free: true`, `pgp_intrinsic_seal_verified: true` y Key ID `B34A238E1948A05E`.
 
-### Sello Intrínseco de Autoría PGP (`v7.0`)
+### Sello Intrínseco de Autoría PGP (`v8.0`)
 - **PGP Key ID:** `B34A238E1948A05E` · **Fingerprint:** `7D7AA49BF49E6772640E6805B34A238E1948A05E`
-- **Sello Intrínseco HMAC-SHA384 (`OFFICIAL_AUTHOR_INTRINSIC_SEAL_SHA384`):** `360ad52aa86c78e5ccec3a329c8dab017e43aae30f85505a37551e160fb7ff2f57d5029e697bb39ad3af22de495727ce`
+- **Sello Intrínseco HMAC-SHA384 (`OFFICIAL_AUTHOR_INTRINSIC_SEAL_SHA384`):** `3413c2c6bbd66cae8c919efe53331154cd69e92550f403ee597083904ce371ea427de7dfa871d36171ef65c48f018bdc`
 
 ### Tabla de Integridad — SHA-256 y SHA-384 por Archivo
 
 | Archivo | SHA-256 | SHA-384 (prefijo) |
 | --- | --- | --- |
-| `HC_Universal_Windows.bat` | `3e5e4fde0fa036f23655a75025650e9e80780fbc9f3d187db4a2de694c9ac955` | `825a7e4b723e2fcf366dc69381403e30...` |
-| `HC_Universal_Linux.sh` | `29bc88f6e58da16d801a0c6bbbc8c7d638e8245cc839f800edf63f0483172fdb` | `bca6347a3012e96838159e4d3c611e9f...` |
-| `HC_Universal_Mac.command` | `29bc88f6e58da16d801a0c6bbbc8c7d638e8245cc839f800edf63f0483172fdb` | `bca6347a3012e96838159e4d3c611e9f...` |
-| `Iniciar_HC_Universal_Linux.desktop` | `8b65b4d5a64e78cd32a608e66407fc5d2ce7761a64dab0e73aaf99c8d44d5b68` | `9fd8d15e5317691c8a239562b0a8900f...` |
-| `certificados_tls_v7.0.zip` | `dbde81aeaa8f48f5b5910ea0728d1e55919bd5cc8003daab1d9efdbea23ba773` | `6495ae13881fdaec3e5f6c7061aa04ec...` |
-| `extension_puente_v7.0.zip` | `449244eba4cb2da25158448bb47e932e60150d6e410d01a3bd834b57a348e8ce` | `c2f44d1f2adf77ad1e3b4a81219bd961...` |
-| `extension_puente_firefox_v7.0.zip` | `888f1905b180e8f7c5c1b317bb35aa459d48c4728117a73abe88b50423f9e5f4` | `eeb9216cb6a2f92378c9d12c083284e8...` |
-| `PROMPT_ASISTENTE_MEDICO_v7.0.md` | `eef53704e0aa6855a922de4f2bc1313e30729a61548ac4793cd5a60c8c7152d1` | `fa3bdbb3201cc843e8274338f8b69e5a...` |
-| `META_PROMPT_ACTUALIZAR_SKILL_v7.0.md` | `1a0c8664a403e6e3171be716df7f8da364ef62c5d9162482d76bde2d11b2e865` | `d82c03dfa338e8a68f987bf7973b5484...` |
-| `CHANGELOG.md` | `14cee6e01d77f2683d853631df063cd79bfeaf233ce2196b512c963d59cb65b4` | `b5606707e14405cd8f1f2ef6be70825a...` |
-| `.gitignore` | `d5eec0ab947751c23a8e13695ec6bb145797f3f69f6a05a29a0eeacbcd789222` | `4c10cb1b1807b8d4ca105630ca96e15f...` |
-| `LICENSE` | `a4da6a83e2876e53991d3bda5a79561641031d046d513ede217e98ae2a023d3c` | `ce62ecbd69dc7204d8984ab9682b9453...` |
+| `HC_Universal_Windows.bat` | `8d00a73a65bca1f25320b26df7bb6076feb5891abf603da38d5527e6e6cb5b98` | `1020edf35254015f7b2ebcad0c3ff5a3...` |
+| `HC_Universal_Linux.sh` | `b301a1a6d79c8d473d8f7980356db5b23d2a28e0514ccae8f0aa0f36e16d79e6` | `b9f9b18fadf2a2c695ba01119a9486c3...` |
+| `HC_Universal_Mac.command` | `b301a1a6d79c8d473d8f7980356db5b23d2a28e0514ccae8f0aa0f36e16d79e6` | `b9f9b18fadf2a2c695ba01119a9486c3...` |
+| `Iniciar_HC_Universal_Linux.desktop` | `b597ec7968cd94e7dcbbcefbd5c733fdd11343da02b60973a1a5880044392b9a` | `95f4796afd00764a838b5c5e324e09da...` |
+| `Actualizar_HC_Universal_Windows.bat` | `c7c5a4d6f0e1063593abca9e2091a12fd05c536df58a52a8cf143d9a742b1a20` | `d9fa94e4e6608b6a39cfdd13e03d99db...` |
+| `Actualizar_HC_Universal_Linux.sh` | `ed40b49efd7d15e39f1ccd2a438f84522faae4fd82d3f5d77a0a7279a3c8e752` | `e47166b4dbcc388cf4728e466e60fbfb...` |
+| `Actualizar_HC_Universal_Mac.command` | `ed40b49efd7d15e39f1ccd2a438f84522faae4fd82d3f5d77a0a7279a3c8e752` | `e47166b4dbcc388cf4728e466e60fbfb...` |
+| `certificados_tls_v8.0.zip` | `ebbf1793f0be2fe87d10c4da1a27707ce7da4fc8a5f323acd85cd4e617773323` | `10ebd3938012ca47c609d74f2774b64b...` |
+| `extension_puente_v8.0.zip` | `9ad0f089144515938ca41cba3944ee14ebac02ad87a6230903dbcf7db82f3dda` | `a7743f315448a8c158464f6526e1fe42...` |
+| `extension_puente_firefox_v8.0.zip` | `ac61ff6da6b69c4ebfca222be3adff95f098953e5cefd61e9ad4f49d1f11f5c7` | `8ca6d094384adbb98619b9786b3aa902...` |
+| `PROMPT_ASISTENTE_MEDICO_v8.0.md` | `725bedca7906b1ad9a73600cdbe275b874105ffebdb52faf813d32f23ec78cb0` | `775e520ff5bd628c7f77048cd0b5ef32...` |
+| `META_PROMPT_ACTUALIZAR_SKILL_v8.0.md` | `790c8d5fd7976a922944bee30b8f1a782ec7abf6c7fd29de3ce012eafc54c7d3` | `194b9534259fc3b1f997535461c57d4e...` |
+| `CHANGELOG.md` | `7b55e744a0a9425f4c8681a14ec717987a5083ee36168775534e6030fee7e70c` | `454d0e956e228bd8e755197e1fa11f6e...` |
+| `.gitignore` | `a08eeaf52b5086691f00ef69fbf08adaa52de8a374cd4b711b4b932a75b21596` | `c6f3cb1f0fa5545c1c19a9c0c95ab144...` |
+| `LICENSE` | `d7bf5b21e09b5c0c4d30f49fff586ad4df632f787dc05da1af9ab02ca73ee091` | `926d5408c0282ebcc3d1ee8342bdc192...` |
 | `hc_universal_pgp_public.asc` | `8fe573e9318209edbbc735c411efafdd0bed9e64ad4af14aa16182b6fe3493f4` | `34dd1411575c4e960fe89c69531da200...` |
-| `GITHUB_PUBLICACION_v7.0.md` | `07dcf77aaa93d84557c89061f161d7ac4c578ca280854bc46cae6c6ab2ece598` | `a6843d9481e5b80fb1ca480f390bd2a5...` |
+| `GITHUB_PUBLICACION_v8.0.md` | `e7b11864e82fda76ea6bf2f1fec7e04abd8ca8633ff730fb89191d2d5c9ad09d` | `19d3809e5e783cc500e3fcf65d6f2a87...` |
 
 ### Clave Pública PGP Oficial (Ed25519 / Cv25519 — 0% RSA)
 - **Identidad:** `Npublic57 <h.pout003@passmail.com>`
