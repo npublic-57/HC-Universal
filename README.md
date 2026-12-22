@@ -1,6 +1,6 @@
 # HC Universal v8.0 — Suite Clínica UCI 100% Local, Cifrada y Auditada
 
-- **Versión Oficial:** `v8.0` (Release Mayor Certificado 360° · **220/220 pruebas forenses PASS**)
+- **Versión Oficial:** `v8.0` (Release Mayor Certificado 360° · **221/221 pruebas forenses PASS**)
 - **Paquete:** `HC_Universal_v8.0_Publico.zip` (`HC_Universal_v8.0_release/`)
 - **Dirección Local Cifrada:** `https://127.0.0.1:8443`
 - **Criptografía (0% RSA):** TLS 1.3 exclusivo · ECDSA P-384 / SHA-384 (180 días) · Bóveda Total `vault/` con Argon2id (64 MiB) + AES-256-GCM (AEAD/AAD) · Respaldos Incrementales `.hcvault` Delta · Autoría PGP Ed25519 + Sello Intrínseco HMAC-SHA384
@@ -120,23 +120,23 @@ python3 build_hc_universal_v8_0.py --package
 
 | Archivo | SHA-256 | SHA-384 (prefijo) |
 | --- | --- | --- |
-| `HC_Universal_Windows.bat` | `bdd1f0a46293e032f72b887c600b0306e680cd96aa19de7025a61f1cbd6fae3f` | `f6adf530f5b46bb8a64f26cd87113657...` |
-| `HC_Universal_Linux.sh` | `5d3c12e916f117eba3c8c78e796bf24edb06fb4ca797d2b8d11ec65308bdc395` | `92d0077a24501897ca9c6e0c2a6031c3...` |
-| `HC_Universal_Mac.command` | `5d3c12e916f117eba3c8c78e796bf24edb06fb4ca797d2b8d11ec65308bdc395` | `92d0077a24501897ca9c6e0c2a6031c3...` |
+| `HC_Universal_Windows.bat` | `ad1b32a345ec64a32ccc24c929627f18183debd07d8efcf65c952df599debc34` | `f484a1de058469eb41497b1fc57f79e0...` |
+| `HC_Universal_Linux.sh` | `b2784f24c7f46bd5b172413222f006d2115997c17fe4c0f63b34aaf8a474ed4e` | `8eba7c9c1850a561c7831af399f46562...` |
+| `HC_Universal_Mac.command` | `b2784f24c7f46bd5b172413222f006d2115997c17fe4c0f63b34aaf8a474ed4e` | `8eba7c9c1850a561c7831af399f46562...` |
 | `Iniciar_HC_Universal_Linux.desktop` | `b597ec7968cd94e7dcbbcefbd5c733fdd11343da02b60973a1a5880044392b9a` | `95f4796afd00764a838b5c5e324e09da...` |
-| `Actualizar_HC_Universal_Windows.bat` | `3849af489fff34fdfab812a6dfbec0dfde4b61cfb374acade2464fc2a1284ffd` | `5705ee136f89e7a89ad5a6dd98acabe2...` |
-| `Actualizar_HC_Universal_Linux.sh` | `fcd8633b517caf0e9699e26fcafb8341e601b1af5dec169ee89a609b1eedf1b6` | `22cb2c76279c045d05b6d48522406f26...` |
-| `Actualizar_HC_Universal_Mac.command` | `fcd8633b517caf0e9699e26fcafb8341e601b1af5dec169ee89a609b1eedf1b6` | `22cb2c76279c045d05b6d48522406f26...` |
+| `Actualizar_HC_Universal_Windows.bat` | `1af5ad9334199d3fe6824afc32982142d218e3fe12b7839ece97e1c0a66fea59` | `7dab7561db81085d7137c2832944a474...` |
+| `Actualizar_HC_Universal_Linux.sh` | `91df18185c7afadd6f181c23fa8ed24b87f31fdc20310c2bc5e1eac8fcdad326` | `6887eedc5fce9cda75fe5ef9a659a2de...` |
+| `Actualizar_HC_Universal_Mac.command` | `91df18185c7afadd6f181c23fa8ed24b87f31fdc20310c2bc5e1eac8fcdad326` | `6887eedc5fce9cda75fe5ef9a659a2de...` |
 | `certificados_tls_v8.0.zip` | `1bb47440d20df29f426d8d02b20c8e8ea58610470993965f10e37bf686e9b41d` | `89c69c5e6ab0e532eff3dd5a2d3003df...` |
 | `extension_puente_v8.0.zip` | `afefd601bd52d179f402459a0802eb68327f4935b080c39499098bf44e979d23` | `7fe258efc9e7b86b7bd3e84da8d2cd18...` |
 | `extension_puente_firefox_v8.0.zip` | `1adcdfb506e979be118ea043888c86091b4a0bfc0944882470eb65602b7181ae` | `d07021af004800a64185f845c838e00c...` |
 | `PROMPT_ASISTENTE_MEDICO_v8.0.md` | `725bedca7906b1ad9a73600cdbe275b874105ffebdb52faf813d32f23ec78cb0` | `775e520ff5bd628c7f77048cd0b5ef32...` |
 | `META_PROMPT_ACTUALIZAR_SKILL_v8.0.md` | `790c8d5fd7976a922944bee30b8f1a782ec7abf6c7fd29de3ce012eafc54c7d3` | `194b9534259fc3b1f997535461c57d4e...` |
-| `CHANGELOG.md` | `2e2a5da5d2788457edaf3b8726a25e011ed842cbd2a8a479a8e427a52037cc6a` | `530902e03f96e176a379b332396897c1...` |
+| `CHANGELOG.md` | `f9f5d9b30f8acdc8c167e7097e810987df37a418efa82a9060d68347e04ee5d1` | `9e3095b5020538b88e44e17dca697e2b...` |
 | `.gitignore` | `f6e10fe1f8aa54abd5b1e703eba8996a97d4f6e5f059274797be24fecf52b9a2` | `17e0abfeea9c74bb01f1a5618468dc2d...` |
 | `LICENSE` | `d7bf5b21e09b5c0c4d30f49fff586ad4df632f787dc05da1af9ab02ca73ee091` | `926d5408c0282ebcc3d1ee8342bdc192...` |
 | `hc_universal_pgp_public.asc` | `8fe573e9318209edbbc735c411efafdd0bed9e64ad4af14aa16182b6fe3493f4` | `34dd1411575c4e960fe89c69531da200...` |
-| `GITHUB_PUBLICACION_v8.0.md` | `3dfb4e3308f886aa282ef2de6c1e5024b6788ee2b3fbc998b0064213eca617fa` | `6c44e54f24ccabfd475707fbc614d55b...` |
+| `GITHUB_PUBLICACION_v8.0.md` | `fb38928d6de2466d415139dc952d45b826439d95ec146c194e123235bd251cb0` | `2dae71fce86746b387b9bdcf6ea88a6b...` |
 
 ### Clave Pública PGP Oficial (Ed25519 / Cv25519 — 0% RSA)
 - **Identidad:** `Npublic57 <h.pout003@passmail.com>`

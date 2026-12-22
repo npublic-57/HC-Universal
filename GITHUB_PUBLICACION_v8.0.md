@@ -18,9 +18,9 @@ Guía exacta de copiar y pegar en cada pantalla de GitHub para publicar **HC Uni
    - `hc_universal_pgp_public.asc`
    - `PROMPT_ASISTENTE_MEDICO_v8.0.md` y `META_PROMPT_ACTUALIZAR_SKILL_v8.0.md`
    - `GITHUB_PUBLICACION_v8.0.md`
-   - `.github/workflows/ci.yml` (guardia anti-PHI + `py_compile` + `bash -n` + `test_suite_v8_0.py` 220/220 PASS + sumarios)
+   - `.github/workflows/ci.yml` (guardia anti-PHI + `py_compile` + `bash -n` + `test_suite_v8_0.py` 221/221 PASS + sumarios)
    - *(Opcionales para código abierto auditable y CI completo en `main`):* `hc_server_v8_0.py`, `build_hc_universal_v8_0.py`, `test_suite_v8_0.py`
-3. **Commit message:** `Release HC Universal v8.0 (Autocaptura Multi-Archivo Dia/Noche · Nota Médica Adicional Multi-Nota · Editor Tri-Target · 220/220 PASS)`
+3. **Commit message:** `Release HC Universal v8.0 (Autocaptura Multi-Archivo Dia/Noche · Nota Médica Adicional Multi-Nota · Editor Tri-Target · 221/221 PASS)`
 
 ## 3. Mensaje de Bienvenida (GitHub Discussions → Announcements → Pin)
 - **Título:** `¡Bienvenido a HC Universal v8.0!`
@@ -45,7 +45,7 @@ Guía exacta de copiar y pegar en cada pantalla de GitHub para publicar **HC Uni
 
 ### Texto para pegar en "Describe this release"
 ```markdown
-## HC Universal v8.0 — Release Mayor Modular Certificado 360° (220/220 Pruebas Forenses PASS)
+## HC Universal v8.0 — Release Mayor Modular Certificado 360° (221/221 Pruebas Forenses PASS)
 
 **HC Universal v8.0** consolida la arquitectura modular (`hc_universal_src/` -> monolito portable), inteligencia clínica longitudinal 100% offline, entrega institucional ISBAR `.xlsx` nativa fiel a formato hospitalario UCI, Tablero Global de Ronda en vivo y verificación criptográfica asimétrica Ed25519 (0% RSA · TLS 1.3 · Argon2id + AES-256-GCM · 0 permisos de administrador ni `sudo`).
 
@@ -54,7 +54,7 @@ Guía exacta de copiar y pegar en cada pantalla de GitHub para publicar **HC Uni
 - **Horizonte 3 — Inteligencia Clínica Longitudinal 100% Offline (`POST /api/v1/clinical/longitudinal`):** motor determinístico **SOFA y ΔSOFA** en 6 dominios con alerta **Sepsis-3 (`ΔSOFA >= +2`)**, alerta de **Velocidad de Corrección de Sodio (`ΔNa+ > 8` ALTO / `> 10` CRÍTICO riesgo desmielinización osmótica)**, **Contador Exacto de Días de Antibiótico Activo (PROA `>= 7 días` sin inventar fechas)**, comparador **Ayer vs. Hoy** (10 laboratorios + cultivos/imágenes) y **gráficos de tendencia SVG 100% offline** (VIS, Lactato, PaFi, Creatinina, Sodio, Balance) conectados al Panel Verde.
 - **Horizonte 4 — Entrega Institucional ISBAR `.xlsx` Nativo + Tablero Global de Ronda (`POST /api/v1/ai/isbar-all`, `POST /api/v1/ai/isbar-xlsx/export`, `GET /api/v1/ronda/tablero-global`):** exportación `.xlsx` fiel al formato hospitalario UCI (`DD mmm`, `C1:F1` `FORMATO DE ENTREGA DE TURNO UCI`, Fila 2 Servicio/Médico local/Fecha, Fila 3 congelada `A4` con 6 columnas `Cama | I – Identificación | S – Situación | B – Información | A – Evaluación | R – Recomendaciones`, comentario en `B3`, anti-Formula Injection y Candado Habeas Data `HTTP 422`), editor inline de 6 columnas, anexado de pestaña diaria a libro `.xlsx` histórico existente, fallback OOXML en Python puro (0 dependencias) y **Tablero Global de Ronda** con semáforo de gravedad por cama en vivo.
 - **Horizonte 5 — Verificación Asimétrica Real Ed25519 (0% RSA) + CSP3 Nonce (`GET /api/v1/security/ed25519-verify`, `POST /api/v1/security/verify-signature`):** extracción real de la clave pública Ed25519 de 32 bytes desde el bloque OpenPGP `B34A238E1948A05E`, validación real `Ed25519PublicKey.verify()` e inyección de nonce criptográfico CSP3 único por petición en `GET /`, manteniendo Sello Intrínseco HMAC-SHA384 `1595ed15d3f2ac85c346a454435b6b34681e2df8b09a6b41ddd64f24b338967079e2e18ce32e50d5a33f0769d3666c4f`.
-- **Horizonte 1 + Base Endurecida v7.7:** 0 emojis/dingbats en UI, 100% botones/selects con tooltip, extensiones Chromium/Firefox con paridad 7/7 y `new URL()` estricto, bóveda fail-closed con bloqueo `HTTP 423`, `requirements.txt`, `.gitattributes` y CI Forense verde (220/220 PASS).
+- **Horizonte 1 + Base Endurecida v7.7:** 0 emojis/dingbats en UI, 100% botones/selects con tooltip, extensiones Chromium/Firefox con paridad 7/7 y `new URL()` estricto, bóveda fail-closed con bloqueo `HTTP 423`, `requirements.txt`, `.gitattributes` y CI Forense verde (221/221 PASS).
 
 ### Inicio Rápido "Para Dummies" (3 pasos)
 1. Descarga **`HC_Universal_v8.0_Publico.zip`** y descomprímelo.
@@ -65,26 +65,26 @@ Guía exacta de copiar y pegar en cada pantalla de GitHub para publicar **HC Uni
 
 | Archivo | SHA-256 |
 | --- | --- |
-| `HC_Universal_Windows.bat` | `bdd1f0a46293e032f72b887c600b0306e680cd96aa19de7025a61f1cbd6fae3f` |
-| `HC_Universal_Linux.sh` | `5d3c12e916f117eba3c8c78e796bf24edb06fb4ca797d2b8d11ec65308bdc395` |
-| `HC_Universal_Mac.command` | `5d3c12e916f117eba3c8c78e796bf24edb06fb4ca797d2b8d11ec65308bdc395` |
+| `HC_Universal_Windows.bat` | `ad1b32a345ec64a32ccc24c929627f18183debd07d8efcf65c952df599debc34` |
+| `HC_Universal_Linux.sh` | `b2784f24c7f46bd5b172413222f006d2115997c17fe4c0f63b34aaf8a474ed4e` |
+| `HC_Universal_Mac.command` | `b2784f24c7f46bd5b172413222f006d2115997c17fe4c0f63b34aaf8a474ed4e` |
 | `Iniciar_HC_Universal_Linux.desktop` | `b597ec7968cd94e7dcbbcefbd5c733fdd11343da02b60973a1a5880044392b9a` |
-| `Actualizar_HC_Universal_Windows.bat` | `3849af489fff34fdfab812a6dfbec0dfde4b61cfb374acade2464fc2a1284ffd` |
-| `Actualizar_HC_Universal_Linux.sh` | `fcd8633b517caf0e9699e26fcafb8341e601b1af5dec169ee89a609b1eedf1b6` |
-| `Actualizar_HC_Universal_Mac.command` | `fcd8633b517caf0e9699e26fcafb8341e601b1af5dec169ee89a609b1eedf1b6` |
+| `Actualizar_HC_Universal_Windows.bat` | `1af5ad9334199d3fe6824afc32982142d218e3fe12b7839ece97e1c0a66fea59` |
+| `Actualizar_HC_Universal_Linux.sh` | `91df18185c7afadd6f181c23fa8ed24b87f31fdc20310c2bc5e1eac8fcdad326` |
+| `Actualizar_HC_Universal_Mac.command` | `91df18185c7afadd6f181c23fa8ed24b87f31fdc20310c2bc5e1eac8fcdad326` |
 | `certificados_tls_v8.0.zip` | `1bb47440d20df29f426d8d02b20c8e8ea58610470993965f10e37bf686e9b41d` |
 | `extension_puente_v8.0.zip` | `afefd601bd52d179f402459a0802eb68327f4935b080c39499098bf44e979d23` |
 | `extension_puente_firefox_v8.0.zip` | `1adcdfb506e979be118ea043888c86091b4a0bfc0944882470eb65602b7181ae` |
 | `PROMPT_ASISTENTE_MEDICO_v8.0.md` | `725bedca7906b1ad9a73600cdbe275b874105ffebdb52faf813d32f23ec78cb0` |
 | `META_PROMPT_ACTUALIZAR_SKILL_v8.0.md` | `790c8d5fd7976a922944bee30b8f1a782ec7abf6c7fd29de3ce012eafc54c7d3` |
-| `CHANGELOG.md` | `2e2a5da5d2788457edaf3b8726a25e011ed842cbd2a8a479a8e427a52037cc6a` |
+| `CHANGELOG.md` | `f9f5d9b30f8acdc8c167e7097e810987df37a418efa82a9060d68347e04ee5d1` |
 | `.gitignore` | `f6e10fe1f8aa54abd5b1e703eba8996a97d4f6e5f059274797be24fecf52b9a2` |
 | `LICENSE` | `d7bf5b21e09b5c0c4d30f49fff586ad4df632f787dc05da1af9ab02ca73ee091` |
 | `hc_universal_pgp_public.asc` | `8fe573e9318209edbbc735c411efafdd0bed9e64ad4af14aa16182b6fe3493f4` |
-| `hc_server_v8_0.py` | `ac5f1e7dce2907fe0a3cbebfc0863d0193604427332ad36c37f61e5dc2b08f34` |
-| `build_hc_universal_v8_0.py` | `6319550c42f79fd8b0de81ba5860a2819c9f87b922a29a74417825e5ced0f02c` |
-| `test_suite_v8_0.py` | `29cca8515dcf18bc20b3dc2f698bfb99176338a2e749dd5054d752717dbb65ef` |
-| `.github/workflows/ci.yml` | `7d14bdac72889a3651aa3bcdf6ad41e734b83121aceb2c93aa09ef094b935660` |
+| `hc_server_v8_0.py` | `08cdc3345a6a44abd50a66b13f60f7f275efcfb363dd721ceaf79f8b472dd008` |
+| `build_hc_universal_v8_0.py` | `3feb778c0dde721fb6daf828e0d1e593122d608ff1d26db05c13799b8a19c8a6` |
+| `test_suite_v8_0.py` | `51920cdcc28864d2a916218f3b53ab3266164b32ee5d4a221b7461e00182d9e5` |
+| `.github/workflows/ci.yml` | `732fa2a46cee8dae1928704f078834f9d7dee15c5f92457d962ff6a5e587c23f` |
 | `.gitattributes` | `1b57cb6c8684493c04165bac5ba3f2a3f978c834e9e60b41965a21db76ba9195` |
 | `requirements.txt` | `6c79afa4087faa71fc1bd8573fb1a35843dbc3d1ae034a62da60396344a4fe3c` |
 | `hc_universal_src/01_core_security.py` | `1aad202e2dd46f9cbd1a275ad166d03f95d5d146ef9a6614fed2e5d22682fc9f` |
@@ -94,12 +94,12 @@ Guía exacta de copiar y pegar en cada pantalla de GitHub para publicar **HC Uni
 | `hc_universal_src/05_clinical_extractors.py` | `c80ecb4eac557ca45f5f1f51b119fe202b4195438f4cb28bc1f14c854663157d` |
 | `hc_universal_src/06_ai_extensions.py` | `8cf93b5f2b8dad46b005870339d53d37fe41f44f49ca6ec739147033080b2a84` |
 | `hc_universal_src/07_pharma_clinical_audit.py` | `87325bc235aa7db40d9da40dbdf83071c300f3528705d9bee6135900bbadf1d4` |
-| `hc_universal_src/08_ed25519_crypto_v8.py` | `54ebf85df463cb85be396ee27b803702afc08e23d3def7737d50199d892f300d` |
+| `hc_universal_src/08_ed25519_crypto_v8.py` | `a03a5ea457e55973b58d055e1fcd99cdba7054c8a32b65d3d7b25f17d08ff3c3` |
 | `hc_universal_src/09_longitudinal_v8.py` | `1a5c1d6ddeb043dda12aac91a9b82a290bf88990310ead7be49f6f41cd3bf4a5` |
 | `hc_universal_src/10_isbar_xlsx_v8.py` | `a56cb6d57ca5c60db4748b9d4274f7dbfb6c4b715b203303a00763b429fd2f68` |
 | `hc_universal_src/10b_quick_access_v81.py` | `b44e3b07c0558c6294fbe6e8d5354f5b3bd9e9503d6232f82509a2f440a1d2f4` |
-| `hc_universal_src/11_ui_html.py` | `4a93559ac29f9b84fd8498fdc8d9b0d70751f31002fe187a3e60460e4d6db4bd` |
-| `hc_universal_src/12_watcher_and_api.py` | `1f6ed495615ca328b687bc797d5151d351938c122d4d9342accad47f8bd74811` |
+| `hc_universal_src/11_ui_html.py` | `13563f50fa6affc4b64227d8f40b0468b73f7f93b23f68c55c9a76045601d480` |
+| `hc_universal_src/12_watcher_and_api.py` | `c82cd01e2af2ae310f3781f97be10ae3fbc4e186442c9427c29b89d4318f2612` |
 
 > Los hashes de los tres paquetes `.zip` (`Actualizador`, `Publico` y `Completa`) (`HC_Universal_v8.0_Publico.zip` y `HC_Universal_v8.0_Completa.zip`) se entregan en `RELEASE_v8.0_SUMARIOS.txt` (archivo externo a los `.zip` para evitar circularidad criptográfica). Verifica todos los archivos descomprimidos de una sola vez con `SHA256SUMS.txt`, `SHA384SUMS.txt` y sus firmas `.asc`/`.sig` generadas con la llave Ed25519 `7D7AA49BF49E6772640E6805B34A238E1948A05E`.
 ```

@@ -12606,14 +12606,14 @@ def _verificar_integridad_arranque_ed25519_v80(base_dir: Path | None = None) -> 
 
 def _render_html_con_csp_nonce_v80(html_raw: str) -> tuple[str, str]:
     """Inyecta un nonce criptográfico único por respuesta en los bloques <script> del HTML
-    y devuelve (html_con_nonce, header_csp) fortaleciendo la defensa anti-XSS."""
+    y devuelve (html_con_nonce, header_csp) con política CSP3 estricta (cero unsafe-inline en scripts)."""
     nonce = secrets.token_urlsafe(24)
     html_out = html_raw.replace("<script>", f'<script nonce="{nonce}">', 1)
     csp = (
         f"default-src 'self'; "
-        f"script-src 'self' 'unsafe-inline'; "
+        f"script-src 'self' 'nonce-{nonce}'; "
         f"script-src-elem 'self' 'nonce-{nonce}'; "
-        f"script-src-attr 'unsafe-inline'; "
+        f"script-src-attr 'none'; "
         f"style-src 'self' 'unsafe-inline'; "
         f"img-src 'self' data: blob:; "
         f"connect-src 'self'; "
@@ -14142,11 +14142,11 @@ HTML_PAGE = r"""<!doctype html>
     body { font-family: system-ui, sans-serif; max-width: 1880px; margin: 18px auto; padding: 0 16px; background: #0f172a; color: #e2e8f0; }
     .topbar, #step1, #rondaChoiceCard { max-width: 1180px; margin-left: auto; margin-right: auto; }
     body.step2-wide .topbar { max-width: 1848px; }
-    .cds-shell { display: grid; grid-template-columns: minmax(275px, 340px) minmax(0, 1fr) minmax(275px, 340px); gap: 16px; align-items: start; }
+    .cds-shell { display: grid; grid-template-columns: minmax(240px, 325px) minmax(0, 1fr) minmax(240px, 325px); gap: 14px; align-items: start; }
     .cds-shell.rails-hidden { grid-template-columns: minmax(0, 1180px); justify-content: center; }
     .cds-shell.rails-hidden .cds-rail { display: none; }
     .cds-center { min-width: 0; }
-    .cds-rail { position: sticky; top: 14px; max-height: calc(100vh - 28px); overflow-y: auto; border-radius: 12px; padding: 14px; background: #111827; box-shadow: 0 6px 24px rgba(0,0,0,0.35); scrollbar-width: thin; }
+    .cds-rail { position: sticky; top: var(--hc-topbar-h, 78px); max-height: calc(100vh - var(--hc-topbar-h, 78px) - 16px); overflow-y: auto; border-radius: 12px; padding: 14px; background: #111827; box-shadow: 0 6px 24px rgba(0,0,0,0.35); scrollbar-width: thin; }
     .cds-rail-pharma { border: 1.5px solid #ef4444; background: linear-gradient(180deg, rgba(127,29,29,0.22) 0%, #111827 110px); }
     .cds-rail-critical { border: 1.5px solid #10b981; background: linear-gradient(180deg, rgba(6,78,59,0.25) 0%, #111827 110px); }
     .cds-rail-hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid #334155; }
@@ -14179,12 +14179,12 @@ HTML_PAGE = r"""<!doctype html>
     .cds-item.sev-med { border-left-color: #f87171; background: rgba(127,29,29,0.14); }
     .cds-empty { font-size: 0.8rem; color: #94a3b8; background: rgba(15,23,42,0.7); border: 1px dashed #334155; border-radius: 8px; padding: 9px 10px; line-height: 1.45; }
     .cds-foot { margin-top: 10px; padding-top: 8px; border-top: 1px solid #334155; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    @media (max-width: 1320px) {
+    @media (max-width: 1140px) {
       .cds-shell { grid-template-columns: 1fr 1fr; }
-      .cds-center { grid-column: 1 / -1; order: 2; }
-      .cds-rail { position: static; max-height: 360px; order: 1; }
+      .cds-center { grid-column: 1 / -1; order: 1; }
+      .cds-rail { position: static; max-height: 360px; order: 2; }
     }
-    @media (max-width: 860px) {
+    @media (max-width: 820px) {
       .cds-shell { grid-template-columns: 1fr; }
       .cds-rail { max-height: 320px; }
     }
@@ -14632,6 +14632,19 @@ HTML_PAGE = r"""<!doctype html>
     }
     .hc-bal-preset-btn:hover { background: #312e81; border-color: #818cf8; color: #ffffff; }
     .hc-bal-preset-btn.active { background: #4f46e5; border-color: #a5b4fc; color: #ffffff; }
+    .btn2 {
+      width: auto; margin: 0; padding: 6px 12px; border-radius: 7px; font-size: 0.8rem; font-weight: 600;
+      background: #0c4a6e; color: #e0f2fe; border: 1px solid #38bdf8; cursor: pointer; white-space: nowrap;
+    }
+    .btn2:hover { background: #0369a1; color: #ffffff; }
+    .hc-long-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px; margin-top: 8px; }
+    .hc-long-card {
+      background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 8px 10px;
+      font-size: 0.8rem; line-height: 1.4; color: #e2e8f0;
+    }
+    .hc-long-card-title { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.35px; color: #7dd3fc; margin-bottom: 3px; }
+    .hc-long-card.warn { border-color: #f59e0b; background: rgba(120, 53, 15, 0.2); }
+    .hc-long-card.crit { border-color: #ef4444; background: rgba(127, 29, 29, 0.24); }
   </style>
 </head>
 <body>
@@ -14646,7 +14659,7 @@ HTML_PAGE = r"""<!doctype html>
         <button id="btnBackStep1" type="button" class="ghost hidden" style="padding:6px 10px; font-size:0.8rem;" title="Regresa al Paso 1 para cambiar de clínica o modificar el rango de camas de la ronda">← Paso 1</button>
         <button id="btnReloadRondaTop" type="button" class="ghost hidden" style="padding:6px 10px; font-size:0.8rem;" title="Recarga desde la bóveda/disco todas las camas y archivos de la ronda activa">Recargar ronda</button>
         <button id="btnNewRondaTop" type="button" class="btn-danger hidden" style="padding:6px 10px; font-size:0.8rem;" title="Archiva o limpia la ronda actual para iniciar un nuevo turno o fecha">Nueva ronda</button>
-        <button id="btnQuickHelpModal" type="button" class="hc-help-btn" onclick="abrirGuiaRapidaBotonesV73()" title="Abre la guía visual de los 4 pasos de la ronda UCI y explica para qué sirve cada botón">? Guía rápida</button>
+        <button id="btnQuickHelpModal" type="button" class="hc-help-btn" data-hc-act="open-help" title="Abre la guía visual de los 4 pasos de la ronda UCI y explica para qué sirve cada botón">? Guía rápida</button>
         <button id="btnVaultLockTop" type="button" class="warnbtn" style="width:auto; margin:0; padding:6px 12px; font-size:0.8rem;" title="Bloquea al instante y destruye la clave de la memoria RAM (Ctrl+Shift+L)">Bloquear (Ctrl+Shift+L)</button>
         <div id="hcOptionsMenuWrap" class="hc-menu-wrap">
           <button id="btnHcMenuToggle" type="button" class="hc-menu-btn" title="Despliega el menú de herramientas avanzadas: configuración IA, prompts, documentos, SBAR, bóveda y certificados">Menú / Herramientas ▾</button>
@@ -14684,7 +14697,7 @@ HTML_PAGE = r"""<!doctype html>
             </button>
             <div class="hc-dd-sep"></div>
             <div class="hc-dd-group">Carpetas y Seguridad</div>
-            <button id="btnMenuOpenCases" type="button" class="hc-dd-item" onclick="abrirCarpetaLocalV73('ronda','','','')" title="Abre directamente en el explorador la carpeta hc_datos/casos de la ronda activa">
+            <button id="btnMenuOpenCases" type="button" class="hc-dd-item" data-hc-act="open-dir" data-hc-scope="ronda" title="Abre directamente en el explorador la carpeta hc_datos/casos de la ronda activa">
               <span>Abrir carpeta de Casos / Ronda activa</span>
               <span class="sub">Abre directamente hc_datos/casos en el explorador del sistema</span>
             </button>
@@ -14702,8 +14715,8 @@ HTML_PAGE = r"""<!doctype html>
     </div>
     <div class="hc-topbar-row2">
       <div class="hc-topbar-sub-left">
-        <button id="btnOpenCasesRoot" type="button" class="hc-sub-pill-btn" onclick="abrirCarpetaLocalV73('ronda','','','')" title="Abrir directamente la carpeta de casos / ronda activa en el explorador">Carpeta Casos</button>
-        <button id="btnOpenActiveBedDir" type="button" class="hc-sub-pill-btn" onclick="abrirCarpetaLocalV73('bed', activeCama || '','','')" title="Abrir directamente la carpeta de la cama activa (Dia / Noche / Adicional)">Carpeta Cama</button>
+        <button id="btnOpenCasesRoot" type="button" class="hc-sub-pill-btn" data-hc-act="open-dir" data-hc-scope="ronda" title="Abrir directamente la carpeta de casos / ronda activa en el explorador">Carpeta Casos</button>
+        <button id="btnOpenActiveBedDir" type="button" class="hc-sub-pill-btn" data-hc-act="open-dir" data-hc-scope="bed" title="Abrir directamente la carpeta de la cama activa (Dia / Noche / Adicional)">Carpeta Cama</button>
         <span id="watcherSyncSummary" class="hint" style="margin:0; font-size:0.74rem; color:#94a3b8;">Dia/Noche vigiladas</span>
       </div>
       <div id="hcWatcherTopBar" class="hc-topbar-sub-right">
@@ -14723,7 +14736,7 @@ HTML_PAGE = r"""<!doctype html>
           <strong style="color:#7dd3fc; font-size:1.05rem;">Guía rápida de HC Universal v8.0 — ¿Para qué sirve cada botón?</strong>
           <div style="font-size:0.78rem; color:#94a3b8; margin-top:2px;">Pasa el cursor sobre cualquier botón de la aplicación para ver su explicación inmediata.</div>
         </div>
-        <button id="btnCloseQuickHelp" type="button" class="ghost" style="padding:6px 12px;" onclick="cerrarGuiaRapidaBotonesV73()" title="Cerrar esta guía rápida (Esc)">Cerrar</button>
+        <button id="btnCloseQuickHelp" type="button" class="ghost" style="padding:6px 12px;" data-hc-act="close-help" title="Cerrar esta guía rápida (Esc)">Cerrar</button>
       </div>
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:10px; font-size:0.82rem; color:#e2e8f0;">
         <div style="background:#0b132b; border:1px solid #1e3a5f; border-radius:9px; padding:10px;">
@@ -14775,12 +14788,12 @@ HTML_PAGE = r"""<!doctype html>
           <strong style="color:#6ee7b7; font-size:1.03rem;">Archivo distinto al ya cargado — Elige cómo conservarlo en carpeta y Markdown</strong>
           <div id="manualConflictSubtitleV75" style="font-size:0.79rem; color:#94a3b8; margin-top:2px;">Puedes quedarte con todos (2, 3, 4...), reemplazar los anteriores o conservar solo los existentes. La carpeta cruda en casos/ y el Markdown se actualizarán según tu decisión.</div>
         </div>
-        <button id="btnCloseManualConflictV75" type="button" class="ghost" style="padding:6px 12px;" onclick="cerrarModalConflictoManualV75()" title="Cancelar y cerrar sin modificar archivos">Cancelar</button>
+        <button id="btnCloseManualConflictV75" type="button" class="ghost" style="padding:6px 12px;" data-hc-act="close-conflict" title="Cancelar y cerrar sin modificar archivos">Cancelar</button>
       </div>
       <div id="manualConflictBodyV75" style="display:flex; flex-direction:column; gap:12px;"></div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px; padding-top:12px; border-top:1px solid #1e293b;">
-        <button id="btnCancelManualConflictV75" type="button" class="ghost" onclick="cerrarModalConflictoManualV75()" title="Cancela esta subida sin cambiar la carpeta ni el Markdown">Cancelar</button>
-        <button id="btnApplyManualConflictV75" type="button" class="btn-ai-inline" onclick="aplicarDecisionConflictoManualV75()" title="Aplica tu decisión en la carpeta cruda de la cama y reconstruye y verifica el Markdown automáticamente">Aplicar decisión y rehacer Markdown</button>
+        <button id="btnCancelManualConflictV75" type="button" class="ghost" data-hc-act="close-conflict" title="Cancela esta subida sin cambiar la carpeta ni el Markdown">Cancelar</button>
+        <button id="btnApplyManualConflictV75" type="button" class="btn-ai-inline" data-hc-act="apply-conflict" title="Aplica tu decisión en la carpeta cruda de la cama y reconstruye y verifica el Markdown automáticamente">Aplicar decisión y rehacer Markdown</button>
       </div>
     </div>
   </div>
@@ -15092,7 +15105,7 @@ HTML_PAGE = r"""<!doctype html>
 
       <!-- DIVISOR COMPACTO: PACIENTES TRASLADADOS + CONTEXTO CLÍNICO LOCAL -->
       <div id="hcTransferredDivider" class="hc-transferred-divider">
-        <button id="btnOpenTransferredTab" type="button" class="hc-transferred-pill" onclick="abrirHerramientaMenuV73('paneTransferred')" title="Abre la pestaña de Pacientes Trasladados para consultar y copiar las notas, evoluciones y SBAR de pacientes egresados o trasladados">Pacientes trasladados (<span id="transferredCountTop">0</span>)</button>
+        <button id="btnOpenTransferredTab" type="button" class="hc-transferred-pill" data-hc-act="open-drawer" data-hc-pane="paneTransferred" title="Abre la pestaña de Pacientes Trasladados para consultar y copiar las notas, evoluciones y SBAR de pacientes egresados o trasladados">Pacientes trasladados (<span id="transferredCountTop">0</span>)</button>
         <div class="hc-clinic-inline">
           <span>Clínica local: <strong id="lblClinica" style="color:#e2e8f0;"></strong></span>
           <span class="hc-privacy-pill" title="El Markdown y las exportaciones IA ocultan automáticamente clínica, médicos, personal asistencial y datos identificables del paciente">Anonimización total activa</span>
@@ -15118,14 +15131,14 @@ HTML_PAGE = r"""<!doctype html>
       <div id="quickFoldersStrip" class="hc-quick-folders-strip">
         <strong style="color:#93c5fd; margin-right:4px;">Semáforo clínico (Día):</strong>
         <span id="quickFoldersSummaryPill" class="hc-cat-status-pill" title="Cantidad de categorías del día que ya contienen archivos o datos cargados">0/8 con datos</span>
-        <button id="qfb_HC" data-folder-sub="HC" type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'HC')" title="Abre la carpeta Dia/HC (verde = ya tiene historia clínica cargada)"><span class="hc-fdot"></span>HC <span class="hc-fcnt"></span></button>
-        <button id="qfb_Medicamentos" data-folder-sub="Medicamentos" type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Medicamentos')" title="Abre la carpeta Dia/Medicamentos (verde = ya tiene medicamentos/infusiones cargados)"><span class="hc-fdot"></span>1. Medicamentos <span class="hc-fcnt"></span></button>
-        <button id="qfb_Imagenes" data-folder-sub="Imagenes" type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Imagenes')" title="Abre la carpeta Dia/Imagenes (verde = ya tiene estudios de imagen cargados)"><span class="hc-fdot"></span>2. Imágenes <span class="hc-fcnt"></span></button>
-        <button id="qfb_Procedimientos" data-folder-sub="Procedimientos" type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Procedimientos')" title="Abre la carpeta Dia/Procedimientos (verde = ya tiene procedimientos/cirugías cargados)"><span class="hc-fdot"></span>3. Procedimientos <span class="hc-fcnt"></span></button>
-        <button id="qfb_Laboratorios" data-folder-sub="Laboratorios" type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Laboratorios')" title="Abre la carpeta Dia/Laboratorios (verde = ya tiene resultados de laboratorio cargados)"><span class="hc-fdot"></span>4. Laboratorios <span class="hc-fcnt"></span></button>
-        <button id="qfb_Cultivos" data-folder-sub="Cultivos" type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Cultivos')" title="Abre la carpeta Dia/Cultivos (verde = ya tiene cultivos/microbiología cargados)"><span class="hc-fdot"></span>5. Cultivos <span class="hc-fcnt"></span></button>
-        <button id="qfb_Balance" data-folder-sub="Balance de Liquidos" type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Balance de Liquidos')" title="Abre la carpeta Dia/Balance de Liquidos (verde = ya tiene balance hídrico cargado)"><span class="hc-fdot"></span>6. Balance <span class="hc-fcnt"></span></button>
-        <button id="qfb_Otros" data-folder-sub="Otros" type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Otros')" title="Abre la carpeta Dia/Otros (verde = ya tiene interconsultas u otros anexos cargados)"><span class="hc-fdot"></span>7. Otros <span class="hc-fcnt"></span></button>
+        <button id="qfb_HC" data-folder-sub="HC" type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="HC" title="Abre la carpeta Dia/HC (verde = ya tiene historia clínica cargada)"><span class="hc-fdot"></span>HC <span class="hc-fcnt"></span></button>
+        <button id="qfb_Medicamentos" data-folder-sub="Medicamentos" type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Medicamentos" title="Abre la carpeta Dia/Medicamentos (verde = ya tiene medicamentos/infusiones cargados)"><span class="hc-fdot"></span>1. Medicamentos <span class="hc-fcnt"></span></button>
+        <button id="qfb_Imagenes" data-folder-sub="Imagenes" type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Imagenes" title="Abre la carpeta Dia/Imagenes (verde = ya tiene estudios de imagen cargados)"><span class="hc-fdot"></span>2. Imágenes <span class="hc-fcnt"></span></button>
+        <button id="qfb_Procedimientos" data-folder-sub="Procedimientos" type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Procedimientos" title="Abre la carpeta Dia/Procedimientos (verde = ya tiene procedimientos/cirugías cargados)"><span class="hc-fdot"></span>3. Procedimientos <span class="hc-fcnt"></span></button>
+        <button id="qfb_Laboratorios" data-folder-sub="Laboratorios" type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Laboratorios" title="Abre la carpeta Dia/Laboratorios (verde = ya tiene resultados de laboratorio cargados)"><span class="hc-fdot"></span>4. Laboratorios <span class="hc-fcnt"></span></button>
+        <button id="qfb_Cultivos" data-folder-sub="Cultivos" type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Cultivos" title="Abre la carpeta Dia/Cultivos (verde = ya tiene cultivos/microbiología cargados)"><span class="hc-fdot"></span>5. Cultivos <span class="hc-fcnt"></span></button>
+        <button id="qfb_Balance" data-folder-sub="Balance de Liquidos" type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Balance de Liquidos" title="Abre la carpeta Dia/Balance de Liquidos (verde = ya tiene balance hídrico cargado)"><span class="hc-fdot"></span>6. Balance <span class="hc-fcnt"></span></button>
+        <button id="qfb_Otros" data-folder-sub="Otros" type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Otros" title="Abre la carpeta Dia/Otros (verde = ya tiene interconsultas u otros anexos cargados)"><span class="hc-fdot"></span>7. Otros <span class="hc-fcnt"></span></button>
       </div>
 
       <!-- NAVEGACIÓN RÁPIDA ENTRE ZONAS DE LA CAMA (SIN DESPLAZAMIENTO INNECESARIO) -->
@@ -15164,7 +15177,7 @@ HTML_PAGE = r"""<!doctype html>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <span class="hint" style="margin:0;">Certifica que el 100% de los archivos en disco de esta cama estén reflejados en el Markdown anonimizado antes de ejecutar la IA.</span>
             <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <button id="btnVerifyCoverageNow" type="button" class="hc-folder-mini-btn" style="background:#0c4a6e; border-color:#38bdf8; color:#bae6fd;" onclick="pollFolderWatcherV73(true).then(function(){ verificarCoberturaMarkdownV73(activeCama || '', true); })" title="Escanea la carpeta de la cama, actualiza el Markdown y certifica que el 100% de los archivos estén incluidos">Sincronizar y verificar 100%</button>
+              <button id="btnVerifyCoverageNow" type="button" class="hc-folder-mini-btn" style="background:#0c4a6e; border-color:#38bdf8; color:#bae6fd;" data-hc-act="verify-cov" title="Escanea la carpeta de la cama, actualiza el Markdown y certifica que el 100% de los archivos estén incluidos">Sincronizar y verificar 100%</button>
               <button id="btnToggleCoverageList" type="button" class="hc-folder-mini-btn" title="Muestra u oculta el listado archivo por archivo con su estado de inclusión en el Markdown">Ver archivos (0)</button>
             </div>
           </div>
@@ -15181,7 +15194,7 @@ HTML_PAGE = r"""<!doctype html>
         <div class="hc-manual-accordion-body">
 
       <div class="card" style="background:#0f172a; margin-bottom:14px;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;"><label style="margin:0;">Historia Clínica Inicial — Carga manual de archivos o ingreso escrito <span id="badge_folder_HC" data-folder-badge="HC" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_inicial" class="hint" style="font-weight:400;"></span></label><button type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'HC')" title="Abrir carpeta Dia/HC de esta cama">Abrir carpeta Dia/HC</button></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;"><label style="margin:0;">Historia Clínica Inicial — Carga manual de archivos o ingreso escrito <span id="badge_folder_HC" data-folder-badge="HC" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_inicial" class="hint" style="font-weight:400;"></span></label><button type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="HC" title="Abrir carpeta Dia/HC de esta cama">Abrir carpeta Dia/HC</button></div>
         <input id="files" type="file" accept=".pdf,.doc,.docx,.docm,.dotx,.rtf,.rtfd,.xls,.xlsx,.xlsm,.csv,.tsv,.ppt,.pptx,.pptm,.ppsx,.odt,.ott,.ods,.ots,.odp,.otp,.odg,.fodt,.fods,.fodp,.sxw,.sxc,.sxi,.pages,.numbers,.key,.webarchive,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.gif,.heic,.heif,.avif,.zip,.html,.htm,.eml,.xml,.json,.txt,.md" multiple />
         <div id="lst_inicial" class="queue-chips"></div>
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px;"><label style="margin:0; color:#93c5fd; font-weight:600;">Ingreso manual escrito en Historia Clínica Inicial / Valoración directa</label><select id="rawTextRoleSelect" style="width:auto; margin:0; padding:4px 8px; font-size:0.78rem;" title="Elige si el texto que escribes aquí entra como Valoración Directa de máxima prioridad o directamente como Historia Clínica Inicial"><option value="valoracion_directa" selected>Guardar como Valoración directa (máxima prioridad)</option><option value="inicial">Guardar como Historia Clínica Inicial manual</option></select></div>
@@ -15200,49 +15213,49 @@ HTML_PAGE = r"""<!doctype html>
 
         <div class="annex-grid">
           <div class="annex-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">1. Medicamentos <span id="badge_folder_Medicamentos" data-folder-badge="Medicamentos" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_medicamentos" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Medicamentos')" title="Abrir carpeta Dia/Medicamentos de esta cama">Abrir carpeta</button></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">1. Medicamentos <span id="badge_folder_Medicamentos" data-folder-badge="Medicamentos" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_medicamentos" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Medicamentos" title="Abrir carpeta Dia/Medicamentos de esta cama">Abrir carpeta</button></div>
             <input id="f_medicamentos" type="file" accept=".pdf,.doc,.docx,.docm,.dotx,.rtf,.rtfd,.xls,.xlsx,.xlsm,.csv,.tsv,.ppt,.pptx,.pptm,.ppsx,.odt,.ott,.ods,.ots,.odp,.otp,.odg,.fodt,.fods,.fodp,.sxw,.sxc,.sxi,.pages,.numbers,.key,.webarchive,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.gif,.heic,.heif,.avif,.zip,.html,.htm,.eml,.xml,.json,.txt,.md" multiple />
             <div id="lst_medicamentos" class="queue-chips"></div>
             <textarea id="t_medicamentos" class="mini-ta" placeholder="Pega una o varias listas de medicamentos, infusiones, dosis..."></textarea>
             <button type="button" class="cat-solo-btn" data-cat="medicamentos" title="Procesa manualmente solo los archivos o texto cargados en la categoría 1. Medicamentos">Procesar solo 1. Medicamentos</button>
           </div>
           <div class="annex-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">2. Imágenes <span id="badge_folder_Imagenes" data-folder-badge="Imagenes" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_imagenes" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Imagenes')" title="Abrir carpeta Dia/Imagenes de esta cama">Abrir carpeta</button></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">2. Imágenes <span id="badge_folder_Imagenes" data-folder-badge="Imagenes" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_imagenes" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Imagenes" title="Abrir carpeta Dia/Imagenes de esta cama">Abrir carpeta</button></div>
             <input id="f_imagenes" type="file" accept=".pdf,.doc,.docx,.docm,.dotx,.rtf,.rtfd,.xls,.xlsx,.xlsm,.csv,.tsv,.ppt,.pptx,.pptm,.ppsx,.odt,.ott,.ods,.ots,.odp,.otp,.odg,.fodt,.fods,.fodp,.sxw,.sxc,.sxi,.pages,.numbers,.key,.webarchive,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.gif,.heic,.heif,.avif,.zip,.html,.htm,.eml,.xml,.json,.txt,.md" multiple />
             <div id="lst_imagenes" class="queue-chips"></div>
             <textarea id="t_imagenes" class="mini-ta" placeholder="Pega una o varias lecturas de Rx, TAC, RMN, ecocardiogramas..."></textarea>
             <button type="button" class="cat-solo-btn" data-cat="imagenes" title="Procesa manualmente solo los archivos o texto cargados en la categoría 2. Imágenes">Procesar solo 2. Imágenes</button>
           </div>
           <div class="annex-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">3. Procedimientos <span id="badge_folder_Procedimientos" data-folder-badge="Procedimientos" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_procedimientos" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Procedimientos')" title="Abrir carpeta Dia/Procedimientos de esta cama">Abrir carpeta</button></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">3. Procedimientos <span id="badge_folder_Procedimientos" data-folder-badge="Procedimientos" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_procedimientos" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Procedimientos" title="Abrir carpeta Dia/Procedimientos de esta cama">Abrir carpeta</button></div>
             <input id="f_procedimientos" type="file" accept=".pdf,.doc,.docx,.docm,.dotx,.rtf,.rtfd,.xls,.xlsx,.xlsm,.csv,.tsv,.ppt,.pptx,.pptm,.ppsx,.odt,.ott,.ods,.ots,.odp,.otp,.odg,.fodt,.fods,.fodp,.sxw,.sxc,.sxi,.pages,.numbers,.key,.webarchive,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.gif,.heic,.heif,.avif,.zip,.html,.htm,.eml,.xml,.json,.txt,.md" multiple />
             <div id="lst_procedimientos" class="queue-chips"></div>
             <textarea id="t_procedimientos" class="mini-ta" placeholder="Pega una o varias notas quirúrgicas, catéteres, intubaciones..."></textarea>
             <button type="button" class="cat-solo-btn" data-cat="procedimientos" title="Procesa manualmente solo los archivos o texto cargados en la categoría 3. Procedimientos">Procesar solo 3. Procedimientos</button>
           </div>
           <div class="annex-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">4. Laboratorios <span id="badge_folder_Laboratorios" data-folder-badge="Laboratorios" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_laboratorios" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Laboratorios')" title="Abrir carpeta Dia/Laboratorios de esta cama">Abrir carpeta</button></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">4. Laboratorios <span id="badge_folder_Laboratorios" data-folder-badge="Laboratorios" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_laboratorios" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Laboratorios" title="Abrir carpeta Dia/Laboratorios de esta cama">Abrir carpeta</button></div>
             <input id="f_laboratorios" type="file" accept=".pdf,.doc,.docx,.docm,.dotx,.rtf,.rtfd,.xls,.xlsx,.xlsm,.csv,.tsv,.ppt,.pptx,.pptm,.ppsx,.odt,.ott,.ods,.ots,.odp,.otp,.odg,.fodt,.fods,.fodp,.sxw,.sxc,.sxi,.pages,.numbers,.key,.webarchive,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.gif,.heic,.heif,.avif,.zip,.html,.htm,.eml,.xml,.json,.txt,.md" multiple />
             <div id="lst_laboratorios" class="queue-chips"></div>
             <textarea id="t_laboratorios" class="mini-ta" placeholder="Pega uno o varios resultados de hemogramas, gases, electrolitos..."></textarea>
             <button type="button" class="cat-solo-btn" data-cat="laboratorios" title="Procesa manualmente solo los archivos o texto cargados en la categoría 4. Laboratorios">Procesar solo 4. Laboratorios</button>
           </div>
           <div class="annex-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">5. Cultivos <span id="badge_folder_Cultivos" data-folder-badge="Cultivos" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_cultivos" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Cultivos')" title="Abrir carpeta Dia/Cultivos de esta cama">Abrir carpeta</button></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">5. Cultivos <span id="badge_folder_Cultivos" data-folder-badge="Cultivos" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_cultivos" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Cultivos" title="Abrir carpeta Dia/Cultivos de esta cama">Abrir carpeta</button></div>
             <input id="f_cultivos" type="file" accept=".pdf,.doc,.docx,.docm,.dotx,.rtf,.rtfd,.xls,.xlsx,.xlsm,.csv,.tsv,.ppt,.pptx,.pptm,.ppsx,.odt,.ott,.ods,.ots,.odp,.otp,.odg,.fodt,.fods,.fodp,.sxw,.sxc,.sxi,.pages,.numbers,.key,.webarchive,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.gif,.heic,.heif,.avif,.zip,.html,.htm,.eml,.xml,.json,.txt,.md" multiple />
             <div id="lst_cultivos" class="queue-chips"></div>
             <textarea id="t_cultivos" class="mini-ta" placeholder="Pega uno o varios hemocultivos, urocultivos, antibiogramas..."></textarea>
             <button type="button" class="cat-solo-btn" data-cat="cultivos" title="Procesa manualmente solo los archivos o texto cargados en la categoría 5. Cultivos">Procesar solo 5. Cultivos</button>
           </div>
           <div class="annex-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">6. Balance de Líquidos <span id="badge_folder_Balance" data-folder-badge="Balance de Liquidos" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_balance_liquidos" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Balance de Liquidos')" title="Abrir carpeta Dia/Balance de Liquidos de esta cama">Abrir carpeta</button></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">6. Balance de Líquidos <span id="badge_folder_Balance" data-folder-badge="Balance de Liquidos" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_balance_liquidos" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Balance de Liquidos" title="Abrir carpeta Dia/Balance de Liquidos de esta cama">Abrir carpeta</button></div>
             <input id="f_balance_liquidos" type="file" accept=".pdf,.doc,.docx,.docm,.dotx,.rtf,.rtfd,.xls,.xlsx,.xlsm,.csv,.tsv,.ppt,.pptx,.pptm,.ppsx,.odt,.ott,.ods,.ots,.odp,.otp,.odg,.fodt,.fods,.fodp,.sxw,.sxc,.sxi,.pages,.numbers,.key,.webarchive,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.gif,.heic,.heif,.avif,.zip,.html,.htm,.eml,.xml,.json,.txt,.md" multiple />
             <div id="lst_balance_liquidos" class="queue-chips"></div>
             <textarea id="t_balance_liquidos" class="mini-ta" placeholder="Pega balance de líquidos (calcula automáticamente mL/kg/h usando el peso del paciente si no está explícito)..."></textarea>
             <button type="button" class="cat-solo-btn" data-cat="balance_liquidos" title="Procesa manualmente solo los archivos o texto cargados en la categoría 6. Balance de Líquidos">Procesar solo 6. Balance de Líquidos</button>
           </div>
           <div class="annex-box" style="grid-column: 1 / -1;">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">7. Otros <span id="badge_folder_Otros" data-folder-badge="Otros" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_otros" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Dia', 'Otros')" title="Abrir carpeta Dia/Otros de esta cama">Abrir carpeta</button></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;"><h4 style="margin:0;">7. Otros <span id="badge_folder_Otros" data-folder-badge="Otros" class="hc-cat-status-pill"><span class="hc-fdot"></span>Sin datos</span> <span id="cnt_otros" class="hint" style="font-weight:400;"></span></h4><button type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Dia" data-hc-sub="Otros" title="Abrir carpeta Dia/Otros de esta cama">Abrir carpeta</button></div>
             <input id="f_otros" type="file" accept=".pdf,.doc,.docx,.docm,.dotx,.rtf,.rtfd,.xls,.xlsx,.xlsm,.csv,.tsv,.ppt,.pptx,.pptm,.ppsx,.odt,.ott,.ods,.ots,.odp,.otp,.odg,.fodt,.fods,.fodp,.sxw,.sxc,.sxi,.pages,.numbers,.key,.webarchive,.png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.gif,.heic,.heif,.avif,.zip,.html,.htm,.eml,.xml,.json,.txt,.md" multiple />
             <div id="lst_otros" class="queue-chips"></div>
             <textarea id="t_otros" class="mini-ta" placeholder="Pega interconsultas, evoluciones, glucometrías o notas adicionales..."></textarea>
@@ -15431,7 +15444,7 @@ HTML_PAGE = r"""<!doctype html>
       <div id="nightEvoBox" class="card" style="margin: 0; background: #0c1426; border: 1px solid rgba(99,102,241,0.5);">
         <div class="topbar" style="margin-bottom: 8px;">
           <div class="hint" style="margin: 0;">Un solo punto de registro para todo el turno: comentarios médicos directos, historia actualizada del turno (detecta solo diferencias nuevas), medicamentos, imágenes, procedimientos, laboratorios, cultivos, transfusiones, balance del día y conceptos de especialistas.</div>
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><button type="button" class="hc-folder-mini-btn" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Noche', '')" title="Abre la carpeta Noche/ de esta cama en el explorador del sistema">Abrir carpeta Noche/</button></div>
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;"><button type="button" class="hc-folder-mini-btn" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Noche" data-hc-sub="" title="Abre la carpeta Noche/ de esta cama en el explorador del sistema">Abrir carpeta Noche/</button></div>
         </div>
 
         <div id="nightTimelineCard" style="background:#0b132b; border:1px solid #4f46e5; border-radius:10px; padding:12px; margin-bottom:12px;">
@@ -15673,7 +15686,7 @@ HTML_PAGE = r"""<!doctype html>
                 <option value="pre_traslado">Pre-traslado / Entrega</option>
               </select>
               <button id="btnExtraCreateNote" type="button" class="sec" style="width:auto; margin:0; padding:7px 12px; font-size:0.82rem; background:#0369a1;" title="Crea una nueva Nota Médica Adicional (revaloración, procedimiento, interconsulta o evento agudo)">+ Nueva nota médica adicional</button>
-              <button type="button" class="hc-folder-mini-btn" style="padding:6px 10px; font-size:0.8rem;" onclick="abrirCarpetaLocalV73('sub', activeCama || '', 'Adicional', '')" title="Abrir carpeta Adicional/ de esta cama">Abrir Adicional/</button>
+              <button type="button" class="hc-folder-mini-btn" style="padding:6px 10px; font-size:0.8rem;" data-hc-act="open-dir" data-hc-scope="sub" data-hc-ronda="Adicional" data-hc-sub="" title="Abrir carpeta Adicional/ de esta cama">Abrir Adicional/</button>
               <button id="btnExtraImportDisk" type="button" class="ghost" style="padding:7px 11px; font-size:0.82rem; border:1px solid #38bdf8; color:#bae6fd;" title="Importa bajo demanda los archivos nuevos guardados manualmente en la carpeta Adicional/ de esta cama">Importar nuevos desde Adicional/</button>
             </div>
           </div>
@@ -15793,6 +15806,8 @@ HTML_PAGE = r"""<!doctype html>
         <button type="button" class="hc-tools-tab" data-drawer-tab="paneAiHistory" title="Herramienta clínica: Historial clínico">Historial clínico</button>
         <button type="button" class="hc-tools-tab" data-drawer-tab="paneSbarSingle" title="Herramienta clínica: SBAR (Cama actual)">SBAR (Cama actual)</button>
         <button type="button" class="hc-tools-tab" data-drawer-tab="paneSbarAll" title="Herramienta clínica: Tabla SBAR (Todos)">Tabla SBAR (Todos)</button>
+        <button type="button" class="hc-tools-tab" data-drawer-tab="paneGlobalBoard" title="Vista matriz en vivo de todas las camas con SOFA/ΔSOFA, VIS, antibióticos, cobertura y alertas">Tablero Ronda</button>
+        <button type="button" class="hc-tools-tab" data-drawer-tab="paneQuickInboxV81" title="Buzón Único del Turno (Buzon_HC), pendientes de asignación rápida y últimos archivos recibidos">Buzón Rápido</button>
         <button type="button" class="hc-tools-tab" data-drawer-tab="paneTransferred" title="Consulta y copia las notas, evoluciones, SBAR y Markdown de pacientes trasladados o egresados en este turno">Trasladados (<span id="transferredCountTab">0</span>)</button>
         <button type="button" class="hc-tools-tab" data-drawer-tab="paneCertTls" title="Muestra la auditoría criptográfica en tiempo real (TLS 1.3, ECDSA P-384, SHA-384 y sello PGP Ed25519)">Certificados TLS / PGP</button>
       </div>
@@ -16241,7 +16256,7 @@ HTML_PAGE = r"""<!doctype html>
             <button type="button" id="btnClearCustomInboxV81" class="ghost" title="Desvincula la carpeta adicional y usa únicamente Buzon_HC">Solo Buzon_HC</button>
           </div>
           <div style="margin-bottom:14px;">
-            <strong style="color:#fbbf24; font-size:0.88rem;">Pendientes de asignar (1 clic — sin mezclar pacientes)</strong>
+            <strong style="color:#fbbf24; font-size:0.88rem;">Pendientes de asignar (un clic — sin mezclar pacientes)</strong>
             <div id="inboxPendingListV81" style="margin-top:6px; display:flex; flex-direction:column; gap:6px;"></div>
           </div>
           <div>
@@ -16251,26 +16266,6 @@ HTML_PAGE = r"""<!doctype html>
         </div>
       </div>
 
-      <div id="globalDropOverlayV81" class="hidden" style="position:fixed; inset:0; z-index:9990; background:rgba(2,6,23,0.82); border:3px dashed #38bdf8; display:flex; align-items:center; justify-content:center; pointer-events:none;">
-        <div style="background:#0f172a; border:1px solid #38bdf8; border-radius:12px; padding:24px 32px; text-align:center; color:#e0f2fe; max-width:520px;">
-          <div style="font-size:1.15rem; font-weight:700; margin-bottom:6px;">Suelta los archivos aquí</div>
-          <div id="globalDropHintV81" style="font-size:0.9rem; color:#93c5fd;">Se auto-clasificarán por contenido y se guardarán en la cama activa.</div>
-        </div>
-      </div>
-
-      <div id="modalQuickSearchV81" class="hidden" style="position:fixed; inset:0; z-index:9995; background:rgba(2,6,23,0.75); display:flex; align-items:flex-start; justify-content:center; padding-top:80px;">
-        <div style="background:#0f172a; border:1px solid #38bdf8; border-radius:12px; padding:16px; width:min(680px, 92vw); box-shadow:0 20px 50px rgba(0,0,0,0.5);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-            <strong style="color:#38bdf8; font-size:0.95rem;">Buscador Global de Ronda (Ctrl+K · 0% PHI)</strong>
-            <button type="button" id="btnCloseQuickSearchV81" class="ghost" style="padding:4px 9px;" title="Cerrar buscador global (Esc)">Cerrar</button>
-          </div>
-          <input id="quickSearchInputV81" type="text" placeholder="Escribe cama (12), antibiótico (meropenem), germen, laboratorio o nombre de archivo..." style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:8px; background:#020617; color:#f8fafc; border:1px solid #475569; font-size:0.92rem;" />
-          <div id="quickSearchResultsV81" style="margin-top:10px; max-height:320px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;"></div>
-        </div>
-      </div>
-
-      <div id="hcQuickToastV81" class="hidden" style="position:fixed; right:18px; bottom:18px; z-index:9998; background:#0f172a; border:1.5px solid #38bdf8; color:#e0f2fe; padding:10px 14px; border-radius:10px; font-size:0.84rem; max-width:380px; box-shadow:0 10px 30px rgba(0,0,0,0.45);"></div>
-
     <div id="paneTransferred" class="hc-drawer-pane">
         <div class="card" style="background:#0f172a; border:1px solid #0284c7;">
           <div class="topbar" style="margin-bottom:8px;">
@@ -16278,7 +16273,7 @@ HTML_PAGE = r"""<!doctype html>
               <h4 style="margin:0; color:#7dd3fc;">Pacientes Trasladados / Egresados (Archivo de consulta del turno)</h4>
               <div class="hint" style="margin:2px 0 0 0; color:#cbd5e1;">Al liberar una cama para un nuevo ingreso, sus notas clínicas, evolución nocturna, SBAR y Markdown anonimizado se conservan aquí (separados de las camas activas y cifrados si la bóveda está activa).</div>
             </div>
-            <button id="btnRefreshTransferred" type="button" class="ghost" style="padding:6px 11px; font-size:0.82rem;" onclick="cargarListaTrasladadosV76()" title="Actualiza el listado de pacientes trasladados o egresados">Actualizar lista</button>
+            <button id="btnRefreshTransferred" type="button" class="ghost" style="padding:6px 11px; font-size:0.82rem;" data-hc-act="reload-transferred" title="Actualiza el listado de pacientes trasladados o egresados">Actualizar lista</button>
           </div>
           <div id="transferredEmptyMsg" class="hint" style="margin:6px 0;">Aún no hay pacientes trasladados archivados. Al pulsar «Liberar cama (nuevo ingreso)» en una cama con datos, aparecerá aquí automáticamente.</div>
           <div id="transferredListBox" style="display:flex; flex-direction:column; gap:8px; max-height:240px; overflow-y:auto;"></div>
@@ -16289,17 +16284,17 @@ HTML_PAGE = r"""<!doctype html>
                 <div id="transferredDetailMeta" class="hint" style="margin:2px 0 0 0;"></div>
               </div>
               <div class="actions" style="margin:0; gap:6px; flex-wrap:wrap;">
-                <button id="btnCopyTransferredActive" type="button" class="sec" style="width:auto; margin:0; padding:6px 12px; font-size:0.82rem;" onclick="copiarVistaTrasladadoV76()" title="Copia al portapapeles el contenido mostrado en la pestaña activa del paciente trasladado">Copiar texto</button>
-                <button id="btnCloseTransferredDetail" type="button" class="ghost" style="padding:6px 10px; font-size:0.82rem;" onclick="cerrarDetalleTrasladadoV76()" title="Cierra la vista detallada del paciente trasladado">Ocultar detalle</button>
+                <button id="btnCopyTransferredActive" type="button" class="sec" style="width:auto; margin:0; padding:6px 12px; font-size:0.82rem;" data-hc-act="copy-transferred" title="Copia al portapapeles el contenido mostrado en la pestaña activa del paciente trasladado">Copiar texto</button>
+                <button id="btnCloseTransferredDetail" type="button" class="ghost" style="padding:6px 10px; font-size:0.82rem;" data-hc-act="close-transferred" title="Cierra la vista detallada del paciente trasladado">Ocultar detalle</button>
               </div>
             </div>
             <div id="transferredSubTabs" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-              <button type="button" class="hc-folder-mini-btn active" data-tr-tab="hc_ia" onclick="mostrarSeccionTrasladadoV76('hc_ia')" title="Muestra la Historia Clínica o Evolución Diurna generada por IA">Historia Clínica IA</button>
-              <button type="button" class="hc-folder-mini-btn" data-tr-tab="night_ia" onclick="mostrarSeccionTrasladadoV76('night_ia')" title="Muestra la Evolución Nocturna del paciente trasladado">Evolución Nocturna</button>
-              <button type="button" class="hc-folder-mini-btn" data-tr-tab="notas_ia" onclick="mostrarSeccionTrasladadoV76('notas_ia')" title="Muestra el historial completo de documentos clínicos IA registrados en esa cama">Historial IA</button>
-              <button type="button" class="hc-folder-mini-btn" data-tr-tab="extra" onclick="mostrarSeccionTrasladadoV76('extra')" title="Muestra las Notas Médicas Adicionales del paciente trasladado">Notas Adicionales</button>
-              <button type="button" class="hc-folder-mini-btn" data-tr-tab="sbar" onclick="mostrarSeccionTrasladadoV76('sbar')" title="Muestra el cuadro SBAR de entrega de turno del paciente trasladado">SBAR</button>
-              <button type="button" class="hc-folder-mini-btn" data-tr-tab="md" onclick="mostrarSeccionTrasladadoV76('md')" title="Muestra el Markdown consolidado anonimizado del paciente trasladado">Markdown</button>
+              <button type="button" class="hc-folder-mini-btn active" data-tr-tab="hc_ia" data-hc-act="transferred-sec" data-hc-sec="hc_ia" title="Muestra la Historia Clínica o Evolución Diurna generada por IA">Historia Clínica IA</button>
+              <button type="button" class="hc-folder-mini-btn" data-tr-tab="night_ia" data-hc-act="transferred-sec" data-hc-sec="night_ia" title="Muestra la Evolución Nocturna del paciente trasladado">Evolución Nocturna</button>
+              <button type="button" class="hc-folder-mini-btn" data-tr-tab="notas_ia" data-hc-act="transferred-sec" data-hc-sec="notas_ia" title="Muestra el historial completo de documentos clínicos IA registrados en esa cama">Historial IA</button>
+              <button type="button" class="hc-folder-mini-btn" data-tr-tab="extra" data-hc-act="transferred-sec" data-hc-sec="extra" title="Muestra las Notas Médicas Adicionales del paciente trasladado">Notas Adicionales</button>
+              <button type="button" class="hc-folder-mini-btn" data-tr-tab="sbar" data-hc-act="transferred-sec" data-hc-sec="sbar" title="Muestra el cuadro SBAR de entrega de turno del paciente trasladado">SBAR</button>
+              <button type="button" class="hc-folder-mini-btn" data-tr-tab="md" data-hc-act="transferred-sec" data-hc-sec="md" title="Muestra el Markdown consolidado anonimizado del paciente trasladado">Markdown</button>
             </div>
             <textarea id="transferredDetailContent" readonly style="min-height:240px; width:100%; background:#020617; color:#e2e8f0; border:1px solid #334155; border-radius:8px; padding:10px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:0.83rem;"></textarea>
           </div>
@@ -16387,8 +16382,27 @@ HTML_PAGE = r"""<!doctype html>
   </div>
   <footer id="hcBottomCertBar" style="max-width:1180px; margin:8px auto 24px auto; padding:8px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:0.76rem; color:#94a3b8; border-top:1px solid #1e293b;">
     <span>HC Universal v8.0 · TLS 1.3 · ECDSA P-384 / SHA-384 (0% RSA) · PGP Ed25519 <code>B34A238E1948A05E</code></span>
-    <button type="button" class="ghost" style="padding:4px 10px; font-size:0.75rem;" onclick="abrirHerramientaMenuV73('paneCertTls')" title="Muestra la auditoría criptográfica en tiempo real (TLS 1.3, ECDSA P-384, SHA-384 y sello PGP Ed25519)">Certificados y Auditoría Cripto</button>
+    <button type="button" class="ghost" style="padding:4px 10px; font-size:0.75rem;" data-hc-act="open-drawer" data-hc-pane="paneCertTls" title="Muestra la auditoría criptográfica en tiempo real (TLS 1.3, ECDSA P-384, SHA-384 y sello PGP Ed25519)">Certificados y Auditoría Cripto</button>
   </footer>
+      <div id="globalDropOverlayV81" class="hidden" style="position:fixed; inset:0; z-index:9990; background:rgba(2,6,23,0.82); border:3px dashed #38bdf8; display:flex; align-items:center; justify-content:center; pointer-events:none;">
+        <div style="background:#0f172a; border:1px solid #38bdf8; border-radius:12px; padding:24px 32px; text-align:center; color:#e0f2fe; max-width:520px;">
+          <div style="font-size:1.15rem; font-weight:700; margin-bottom:6px;">Suelta los archivos aquí</div>
+          <div id="globalDropHintV81" style="font-size:0.9rem; color:#93c5fd;">Se auto-clasificarán por contenido y se guardarán en la cama activa.</div>
+        </div>
+      </div>
+
+      <div id="modalQuickSearchV81" class="hidden" style="position:fixed; inset:0; z-index:9995; background:rgba(2,6,23,0.75); display:flex; align-items:flex-start; justify-content:center; padding-top:80px;">
+        <div style="background:#0f172a; border:1px solid #38bdf8; border-radius:12px; padding:16px; width:min(680px, 92vw); box-shadow:0 20px 50px rgba(0,0,0,0.5);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="color:#38bdf8; font-size:0.95rem;">Buscador Global de Ronda (Ctrl+K · 0% PHI)</strong>
+            <button type="button" id="btnCloseQuickSearchV81" class="ghost" style="padding:4px 9px;" title="Cerrar buscador global (Esc)">Cerrar</button>
+          </div>
+          <input id="quickSearchInputV81" type="text" placeholder="Escribe cama (12), antibiótico (meropenem), germen, laboratorio o nombre de archivo..." style="width:100%; box-sizing:border-box; padding:9px 12px; border-radius:8px; background:#020617; color:#f8fafc; border:1px solid #475569; font-size:0.92rem;" />
+          <div id="quickSearchResultsV81" style="margin-top:10px; max-height:320px; overflow-y:auto; display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+      </div>
+
+      <div id="hcQuickToastV81" class="hidden" style="position:fixed; right:18px; bottom:18px; z-index:9998; background:#0f172a; border:1.5px solid #38bdf8; color:#e0f2fe; padding:10px 14px; border-radius:10px; font-size:0.84rem; max-width:380px; box-shadow:0 10px 30px rgba(0,0,0,0.45);"></div>
   <script>
     const MAX_CAMAS = 1000;
     const ANNEX_KEYS = ["medicamentos", "imagenes", "procedimientos", "laboratorios", "cultivos", "balance_liquidos", "otros"];
@@ -17659,6 +17673,7 @@ HTML_PAGE = r"""<!doctype html>
         if (typeof syncNightPlanChecklistV73 === "function") syncNightPlanChecklistV73(s);
         if (typeof renderNightAvalBannerV73 === "function") renderNightAvalBannerV73(s);
         if (typeof syncNightBalanceInputsFromBedV80 === "function") syncNightBalanceInputsFromBedV80(s);
+        if (typeof actualizarLongitudinalCamaV8 === "function") actualizarLongitudinalCamaV8();
         if (typeof actualizarEnlaceExportacionNightTxt === "function") actualizarEnlaceExportacionNightTxt();
       }
       if (typeof renderAvalUiEstado === "function") renderAvalUiEstado(s);
@@ -22439,6 +22454,10 @@ HTML_PAGE = r"""<!doctype html>
       }
       if (paneId === "paneTransferred") {
         if (typeof cargarListaTrasladadosV76 === "function") cargarListaTrasladadosV76();
+      } else if (paneId === "paneGlobalBoard") {
+        if (typeof cargarTableroGlobalV8 === "function") cargarTableroGlobalV8();
+      } else if (paneId === "paneQuickInboxV81") {
+        if (typeof cargarEstadoBuzonV81 === "function") cargarEstadoBuzonV81();
       }
     }
 
@@ -23265,9 +23284,9 @@ HTML_PAGE = r"""<!doctype html>
           '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding-bottom:7px; margin-bottom:7px; border-bottom:1px solid rgba(56,189,248,0.35);">' +
           '<span><strong>Modo Vigía en Lote (' + vList.length + ' archivos nuevos en ' + escHtmlHC(cama || activeCama) + '):</strong> aplica una decisión rápida a todos a la vez:</span>' +
           '<span style="display:inline-flex; gap:6px; flex-wrap:wrap;">' +
-          '<button type="button" class="sec" style="width:auto; margin:0; padding:4px 10px; font-size:0.75rem; background:#059669;" onclick="resolverVigiaLoteV73(\'day_add\')" title="Adiciona todos los archivos pendientes al Día con nombre consecutivo y reconstruye el Markdown al instante">Adicionar todos al Día (' + vList.length + ')</button>' +
-          '<button type="button" class="sec" style="width:auto; margin:0; padding:4px 10px; font-size:0.75rem; background:#4f46e5;" onclick="resolverVigiaLoteV73(\'send_to_night\')" title="Mueve todos los archivos pendientes a Noche/ y los integra en la Bitácora del Turno">Enviar todos a Tarde/Noche</button>' +
-          '<button type="button" class="ghost" style="padding:4px 9px; font-size:0.75rem;" onclick="resolverVigiaLoteV73(\'dismiss\')" title="Descarta todos los avisos pendientes sin modificar el Markdown">Descartar todos</button>' +
+          '<button type="button" class="sec" style="width:auto; margin:0; padding:4px 10px; font-size:0.75rem; background:#059669;" data-hc-act="vigia-lote" data-hc-choice="day_add" title="Adiciona todos los archivos pendientes al Día con nombre consecutivo y reconstruye el Markdown al instante">Adicionar todos al Día (' + vList.length + ')</button>' +
+          '<button type="button" class="sec" style="width:auto; margin:0; padding:4px 10px; font-size:0.75rem; background:#4f46e5;" data-hc-act="vigia-lote" data-hc-choice="send_to_night" title="Mueve todos los archivos pendientes a Noche/ y los integra en la Bitácora del Turno">Enviar todos a Tarde/Noche</button>' +
+          '<button type="button" class="ghost" style="padding:4px 9px; font-size:0.75rem;" data-hc-act="vigia-lote" data-hc-choice="dismiss" title="Descarta todos los avisos pendientes sin modificar el Markdown">Descartar todos</button>' +
           '</span></div>'
         );
       }
@@ -24350,8 +24369,8 @@ HTML_PAGE = r"""<!doctype html>
             tb.querySelectorAll(".hc-gb-jump").forEach(function (btn) {
               btn.addEventListener("click", function () {
                 const target = btn.getAttribute("data-cama") || "";
-                if (typeof cerrarHerramientasDrawerV73 === "function") cerrarHerramientasDrawerV73();
-                if (target && typeof seleccionarCama === "function") seleccionarCama(target);
+                if (typeof cerrarHerramientasModalV73 === "function") cerrarHerramientasModalV73();
+                if (target && typeof cargarInterfazCama === "function") cargarInterfazCama(target);
               });
             });
           }
@@ -24384,15 +24403,26 @@ HTML_PAGE = r"""<!doctype html>
         const sf = d.sofa || {};
         const na = d.sodio_velocidad || {};
         const atb = (d.antibioticos && d.antibioticos.activos) || [];
-        const parts = [];
-        parts.push("SOFA: " + (sf.sofa_actual !== null && sf.sofa_actual !== undefined ? (sf.sofa_actual + " pts (" + (sf.dominios_evaluados || 0) + "/6 dominios)") : "Sin datos") + (sf.delta_sofa !== null && sf.delta_sofa !== undefined ? (" · ΔSOFA: " + (sf.delta_sofa >= 0 ? "+" : "") + sf.delta_sofa) : ""));
-        if (na.evaluado) parts.push("Sodio Δ: " + (na.delta_na >= 0 ? "+" : "") + na.delta_na + " mmol/L (" + na.na_previo + " -> " + na.na_actual + ")");
-        parts.push("ATB activos: " + (atb.length ? atb.map(function (a) { return a.etiqueta; }).join(", ") : "Ninguno documentado"));
+        const sofaVal = (sf.sofa_actual !== null && sf.sofa_actual !== undefined)
+          ? (sf.sofa_actual + " pts (" + (sf.dominios_evaluados || 0) + "/6 dom.)" + (sf.delta_sofa !== null && sf.delta_sofa !== undefined ? (" · Δ" + (sf.delta_sofa >= 0 ? "+" : "") + sf.delta_sofa) : ""))
+          : "Sin datos clínicos aún en esta cama";
+        const sofaCls = (sf.delta_sofa !== null && sf.delta_sofa >= 2) ? "crit" : ((sf.sofa_actual !== null && sf.sofa_actual >= 8) ? "warn" : "");
+        const naVal = na.evaluado
+          ? ("Δ" + (na.delta_na >= 0 ? "+" : "") + na.delta_na + " mmol/L (" + na.na_previo + " → " + na.na_actual + ")")
+          : "Requiere >=2 mediciones de Na+";
+        const naCls = (na.nivel_riesgo === "CRITICO") ? "crit" : ((na.nivel_riesgo === "ALTO") ? "warn" : "");
+        const atbVal = atb.length ? atb.map(function (a) { return a.etiqueta; }).join(", ") : "Ninguno documentado";
+        const atbCls = atb.some(function (a) { return Number(a.dias || 0) >= 7; }) ? "warn" : "";
         const labs = (d.diffs_laboratorios || []).filter(function (x) { return x.delta !== null; }).slice(0, 6);
-        if (labs.length) {
-          parts.push("Diff Ayer vs Hoy: " + labs.map(function (x) { return x.parametro + " " + x.previo + "->" + x.actual + " (" + (x.delta >= 0 ? "+" : "") + x.delta + ")"; }).join(" | "));
-        }
-        sumEl.textContent = parts.join("   ||   ");
+        const labsVal = labs.length
+          ? labs.map(function (x) { return x.parametro + ": " + x.previo + "→" + x.actual + " (" + (x.delta >= 0 ? "+" : "") + x.delta + ")"; }).join(" · ")
+          : "Consolidar >=2 controles para comparar Ayer vs. Hoy";
+        sumEl.innerHTML = '<div class="hc-long-grid">'
+          + '<div class="hc-long-card ' + sofaCls + '"><div class="hc-long-card-title">SOFA / ΔSOFA (Sepsis-3)</div><div>' + escHtmlHC(sofaVal) + '</div></div>'
+          + '<div class="hc-long-card ' + naCls + '"><div class="hc-long-card-title">Velocidad Corrección Na+</div><div>' + escHtmlHC(naVal) + '</div></div>'
+          + '<div class="hc-long-card ' + atbCls + '"><div class="hc-long-card-title">Antibióticos Activos (PROA)</div><div>' + escHtmlHC(atbVal) + '</div></div>'
+          + '<div class="hc-long-card"><div class="hc-long-card-title">Comparador Ayer vs. Hoy</div><div>' + escHtmlHC(labsVal) + '</div></div>'
+          + '</div>';
 
         const svgs = d.sparklines_svg || {};
         svgEl.textContent = "";
@@ -24498,7 +24528,7 @@ HTML_PAGE = r"""<!doctype html>
 
     const _bGbTop = document.getElementById("btnOpenGlobalBoard");
     if (_bGbTop) _bGbTop.addEventListener("click", function () {
-      if (typeof abrirHerramientasDrawerV73 === "function") abrirHerramientasDrawerV73("paneGlobalBoard");
+      if (typeof abrirHerramientaMenuV73 === "function") abrirHerramientaMenuV73("paneGlobalBoard");
       cargarTableroGlobalV8();
     });
     const _bGbRef = document.getElementById("btnRefreshGlobalBoard");
@@ -24601,7 +24631,7 @@ HTML_PAGE = r"""<!doctype html>
       if (r.ok && d.ok) {
         mostrarToastV81("Archivo asignado a " + cama + " (" + (d.item && d.item.cat_label || "") + ").", false);
         cargarEstadoBuzonV81();
-        if (typeof refrescarRondaActiva === "function") refrescarRondaActiva();
+        if (typeof pollFolderWatcherV73 === "function") pollFolderWatcherV73(true);
       } else {
         mostrarToastV81((d && d.detail) || "No se pudo asignar el archivo.", true);
       }
@@ -24647,7 +24677,7 @@ HTML_PAGE = r"""<!doctype html>
           mostrarToastV81("Guardado " + d.total_ingested + " archivo(s) en " + first.cama + " (" + (first.cat_label || first.sub_name) + ").", false);
         }
         cargarEstadoBuzonV81();
-        if (typeof refrescarRondaActiva === "function") refrescarRondaActiva();
+        if (typeof pollFolderWatcherV73 === "function") pollFolderWatcherV73(true);
         return true;
       } catch (e) {
         mostrarToastV81("Error de conexión en Captura Rápida.", true);
@@ -24674,20 +24704,41 @@ HTML_PAGE = r"""<!doctype html>
       if (!m) return;
       m.classList.remove("hidden");
       if (inp) { inp.value = ""; inp.focus(); }
-      const box = document.getElementById("quickSearchResultsV81");
-      if (box) box.innerHTML = '<div class="hint">Escribe para buscar en camas, diagnósticos, antibióticos, cultivos o archivos (0% PHI).</div>';
+      ejecutarBuscadorGlobalV81("");
     }
 
     let _qsTimerV81 = null;
     async function ejecutarBuscadorGlobalV81(q) {
       const box = document.getElementById("quickSearchResultsV81");
       if (!box) return;
-      if (!q || !q.trim()) { box.innerHTML = ""; return; }
-      const r = await fetch("/api/v1/ronda/quick-search?q=" + encodeURIComponent(q.trim()));
-      const d = await r.json();
-      const res = (d && d.results) || [];
+      const qClean = (q || "").trim();
+      const res = [];
+      const seenBeds = new Set();
+      if (qClean) {
+        try {
+          const r = await fetch("/api/v1/ronda/quick-search?q=" + encodeURIComponent(qClean));
+          if (r.ok) {
+            const d = await r.json();
+            ((d && d.results) || []).forEach(function (it) {
+              res.push(it);
+              if (it.cama) seenBeds.add(String(it.cama).toLowerCase());
+            });
+          }
+        } catch (_) {}
+      }
+      // Incluir también camas de la ronda actual que coincidan por nombre/número para salto instantáneo
+      const qLow = qClean.toLowerCase();
+      const allBeds = (typeof camasList !== "undefined" && Array.isArray(camasList)) ? camasList : [];
+      allBeds.forEach(function (cm) {
+        if (!qClean || String(cm).toLowerCase().indexOf(qLow) !== -1) {
+          if (!seenBeds.has(String(cm).toLowerCase())) {
+            res.push({ cama: cm, match_type: "Cama de la ronda", snippet: "Saltar directamente a " + cm });
+            seenBeds.add(String(cm).toLowerCase());
+          }
+        }
+      });
       if (!res.length) {
-        box.innerHTML = '<div class="hint">Sin coincidencias para "' + escHtmlHC(q) + '".</div>';
+        box.innerHTML = '<div class="hint">Sin coincidencias para "' + escHtmlHC(qClean) + '".</div>';
         return;
       }
       box.innerHTML = res.map(function (it) {
@@ -24705,8 +24756,7 @@ HTML_PAGE = r"""<!doctype html>
     function saltarACamaDesdeBuscadorV81(cama) {
       const m = document.getElementById("modalQuickSearchV81");
       if (m) m.classList.add("hidden");
-      if (typeof seleccionarCama === "function") seleccionarCama(cama);
-      else if (typeof selectCama === "function") selectCama(cama);
+      if (typeof cargarInterfazCama === "function") cargarInterfazCama(cama);
     }
 
     // Bind botones v8.0
@@ -24723,7 +24773,7 @@ HTML_PAGE = r"""<!doctype html>
     });
     const _bOpenIbTab = document.getElementById("btnOpenInboxV81");
     if (_bOpenIbTab) _bOpenIbTab.addEventListener("click", function () {
-      if (typeof abrirHerramientasDrawerV73 === "function") abrirHerramientasDrawerV73("paneQuickInboxV81");
+      if (typeof abrirHerramientaMenuV73 === "function") abrirHerramientaMenuV73("paneQuickInboxV81");
       cargarEstadoBuzonV81();
     });
     const _bSaveCustIb = document.getElementById("btnSaveCustomInboxV81");
@@ -24837,6 +24887,56 @@ HTML_PAGE = r"""<!doctype html>
       });
     });
 
+
+    // =========================================================================
+    // DESPACHADOR DELEGADO CSP3 ESTRICTO (0% onclick inline · 100% compatible)
+    // =========================================================================
+    document.addEventListener("click", function (ev) {
+      const mQs = document.getElementById("modalQuickSearchV81");
+      if (mQs && ev.target === mQs) {
+        mQs.classList.add("hidden");
+        return;
+      }
+      const el = ev.target && ev.target.closest ? ev.target.closest("[data-hc-act]") : null;
+      if (!el) return;
+      const act = el.getAttribute("data-hc-act") || "";
+      if (act === "open-dir") {
+        const sc = el.getAttribute("data-hc-scope") || "ronda";
+        const rn = el.getAttribute("data-hc-ronda") || "";
+        const sb = el.getAttribute("data-hc-sub") || "";
+        const cm = (sc === "ronda") ? "" : (activeCama || "");
+        if (typeof abrirCarpetaLocalV73 === "function") abrirCarpetaLocalV73(sc, cm, rn, sb);
+      } else if (act === "open-drawer") {
+        const pn = el.getAttribute("data-hc-pane") || "paneAiConfig";
+        if (typeof abrirHerramientaMenuV73 === "function") abrirHerramientaMenuV73(pn);
+      } else if (act === "open-help") {
+        if (typeof abrirGuiaRapidaBotonesV73 === "function") abrirGuiaRapidaBotonesV73();
+      } else if (act === "close-help") {
+        if (typeof cerrarGuiaRapidaBotonesV73 === "function") cerrarGuiaRapidaBotonesV73();
+      } else if (act === "close-conflict") {
+        if (typeof cerrarModalConflictoManualV75 === "function") cerrarModalConflictoManualV75();
+      } else if (act === "apply-conflict") {
+        if (typeof aplicarDecisionConflictoManualV75 === "function") aplicarDecisionConflictoManualV75();
+      } else if (act === "verify-cov") {
+        if (typeof pollFolderWatcherV73 === "function") {
+          pollFolderWatcherV73(true).then(function () {
+            if (typeof verificarCoberturaMarkdownV73 === "function") verificarCoberturaMarkdownV73(activeCama || "", true);
+          });
+        }
+      } else if (act === "reload-transferred") {
+        if (typeof cargarListaTrasladadosV76 === "function") cargarListaTrasladadosV76();
+      } else if (act === "copy-transferred") {
+        if (typeof copiarVistaTrasladadoV76 === "function") copiarVistaTrasladadoV76();
+      } else if (act === "close-transferred") {
+        if (typeof cerrarDetalleTrasladadoV76 === "function") cerrarDetalleTrasladadoV76();
+      } else if (act === "transferred-sec") {
+        const sec = el.getAttribute("data-hc-sec") || "hc_ia";
+        if (typeof mostrarSeccionTrasladadoV76 === "function") mostrarSeccionTrasladadoV76(sec);
+      } else if (act === "vigia-lote") {
+        const ch = el.getAttribute("data-hc-choice") || "dismiss";
+        if (typeof resolverVigiaLoteV73 === "function") resolverVigiaLoteV73(ch);
+      }
+    });
   </script>
 </body>
 </html>
@@ -33136,18 +33236,36 @@ async def api_clinical_longitudinal_v80(
 ):
     est: dict = {}
     md_ctx, ai_final, night_final = texto_directo or "", "", ""
-    if carpeta:
-        cl_m, d_m = _resolver_dir_caso_seguro(carpeta)
+    carp_eff = (carpeta or "").strip()
+    if not carp_eff and (cama or "").strip():
+        try:
+            scan_l = _escanear_casos_ronda(incluir_contenido=False) or {}
+            ck_l = _norm(cama)
+            for c_l in (scan_l.get("casos") or []):
+                if _norm(c_l.get("cama") or "") == ck_l:
+                    carp_eff = str(c_l.get("carpeta") or "").strip()
+                    break
+        except Exception:
+            pass
+    if carp_eff:
+        cl_m, d_m = _resolver_dir_caso_seguro(carp_eff)
         if cl_m and _v_exists(d_m, "estado_caso.json"):
             est = json.loads(_v_read_text(d_m, "estado_caso.json"))
             if _v_exists(d_m, "historia_consolidada.md"):
                 md_ctx = _v_read_text(d_m, "historia_consolidada.md")
             if _v_exists(d_m, "historia_final_ia.txt"):
                 ai_final = _v_read_text(d_m, "historia_final_ia.txt")
-            if _v_exists(d_m, "evolucion_nocturna_ia.txt"):
+            elif est.get("pre_aval_text"):
+                ai_final = str(est.get("pre_aval_text") or "")
+            if _v_exists(d_m, "evolucion_nocturna.txt"):
+                night_final = _v_read_text(d_m, "evolucion_nocturna.txt")
+            elif _v_exists(d_m, "evolucion_nocturna_ia.txt"):
                 night_final = _v_read_text(d_m, "evolucion_nocturna_ia.txt")
+            elif est.get("pre_aval_noche_text"):
+                night_final = str(est.get("pre_aval_noche_text") or "")
     res = _calcular_inteligencia_longitudinal_v80(est, md_ctx, ai_final, night_final)
     res["cama"] = est.get("cama") or cama or ""
+    res["carpeta"] = carp_eff
     return JSONResponse(res)
 
 
@@ -34178,7 +34296,13 @@ def api_inbox_configure_v81(
             cand = Path(custom_inbox_dir.strip()).expanduser()
             if not cand.is_dir():
                 raise HTTPException(status_code=400, detail="La carpeta personalizada del buzón no existe.")
-            _CUSTOM_INBOX_DIR_V81 = str(cand.resolve())
+            cand_res = cand.resolve()
+            vault_dir = (_hc_data_dir() / "vault").resolve()
+            cand_low = str(cand_res).replace("\\", "/").lower()
+            forbidden_roots = ("/etc", "/proc", "/sys", "/dev", "/boot", "/root", "/system", "c:/windows", "c:/program files")
+            if cand_res == vault_dir or cand_res.is_relative_to(vault_dir) or any(cand_low == fr or cand_low.startswith(fr + "/") for fr in forbidden_roots):
+                raise HTTPException(status_code=400, detail="Carpeta no permitida por seguridad (directorio del sistema o bóveda cifrada).")
+            _CUSTOM_INBOX_DIR_V81 = str(cand_res)
             _INBOX_STARTED_TS_V81 = time.time() - 5.0
     return JSONResponse({
         "ok": True,
@@ -34423,14 +34547,18 @@ def api_ronda_open_folder_v81(
     elif sc == "ronda":
         target = (ronda_dir.resolve() if ronda_dir else casos_base)
     else:
-        if not ronda_dir:
-            raise HTTPException(status_code=400, detail="No hay ronda activa para abrir carpeta.")
         if ".." in (cama or "") or "/" in (cama or "") or "\\" in (cama or ""):
             raise HTTPException(status_code=400, detail="Nombre de cama inválido (bloqueado anti-path-traversal).")
-        b_dir = _v73_find_bed_dir(ronda_dir, cama)
-        if not b_dir or not b_dir.is_dir():
-            raise HTTPException(status_code=404, detail=f"Carpeta no encontrada para {cama}")
-        target = b_dir.resolve()
+        if ronda_dir and ronda_dir.is_dir():
+            b_dir = _v73_find_bed_dir(ronda_dir, cama)
+            if not b_dir or not b_dir.is_dir():
+                target_fb, _ = _resolver_ruta_carpeta_casos_v73(scope="bed", cama=cama)
+                target = target_fb.resolve()
+            else:
+                target = b_dir.resolve()
+        else:
+            target_fb, _ = _resolver_ruta_carpeta_casos_v73(scope="bed", cama=cama)
+            target = target_fb.resolve()
     if not (target.is_relative_to(casos_base) or target.is_relative_to(_hc_data_dir().resolve())):
         raise HTTPException(status_code=400, detail="Ruta fuera del directorio autorizado de HC Universal.")
     target.mkdir(parents=True, exist_ok=True)

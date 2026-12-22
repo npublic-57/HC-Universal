@@ -1,6 +1,6 @@
 # Historial Oficial de Versiones — HC Universal (v0.0 → v8.0)
 
-## v8.0 (Latest) — Rediseño Integral de Interfaz Clínica Pro + Balance Nocturno Configurable por Cama (220/220 PASS)
+## v8.0 (Latest) — Rediseño Integral de Interfaz Clínica Pro + Balance Nocturno Configurable por Cama (221/221 PASS)
 - **Rediseño Integral de Interfaz Clínica Pro (`11_ui_html.py`):**
   - **Dock Fijo Superior de Camas (`#hcStickyBedDock`):** elimina el título redundante *"Paso 2 — Interfaz por cama"* y coloca los hipervínculos de todas las camas (`#camaTabs`) siempre visibles en la parte superior junto a `Buscar (Ctrl+K)`, `Buzón`, `Tablero Ronda`, selector de turno `Día/Noche` y `Paneles: ON/OFF`, con ajuste dinámico automático bajo la barra principal (`ResizeObserver`).
   - **Divisor Compacto «Pacientes trasladados» (`#hcTransferredDivider`):** píldora discreta `#btnOpenTransferredTab` justo debajo de las camas actuando como divisor visual limpio antes del encabezado propio de la cama activa, acompañada de la clínica local (`#lblClinica`) y el sello de `Anonimización total activa`.
@@ -12,7 +12,7 @@
 - **Balance de Líquidos Nocturno Configurable por Cama (`05_clinical_extractors.py` + `POST /api/v1/night-balance/config`):**
   - Hora de inicio del balance del día predeterminada en **`07:00 AM`**, ahora libremente modificable por cama (`<input id="nightBalStartHour" type="time">` + accesos rápidos `07:00`, `10:00`, `11:00`, `15:00`, `19:00`) para calcular con exactitud horas reales (con minutos) y gasto urinario (`mL/kg/h`) en ingresos tardíos a UCI.
   - Persistencia cifrada por cama en `estado_caso.json` / Bóveda AES-256-GCM, sincronización automática al cambiar de cama o reanudar ronda, y uso inmediato tanto en Bitácora del Turno como en Evolución Nocturna.
-- **Hereda íntegramente `v7.8` (5 Horizontes) y `v7.9` (5 Accesos Rápidos Cero Subcarpetas):** arquitectura modular de 13 módulos (`hc_universal_src/`), Inteligencia Longitudinal SOFA/ΔSOFA/Na+/PROA/SVG offline, ISBAR `.xlsx` institucional fiel a `ENTREGA_UCI_2.xlsx`, Tablero Global, Buzón Único, Modo Cama Plana, Dropzone/`Ctrl+V`, `Ctrl+K`, Captura HIS Web, verificación Ed25519 real (0% RSA), CSP3 Nonce y **220/220 escenarios forenses PASS** en CI Git SHA-256.
+- **Hereda íntegramente `v7.8` (5 Horizontes) y `v7.9` (5 Accesos Rápidos Cero Subcarpetas):** arquitectura modular de 13 módulos (`hc_universal_src/`), Inteligencia Longitudinal SOFA/ΔSOFA/Na+/PROA/SVG offline, ISBAR `.xlsx` institucional fiel a `ENTREGA_UCI_2.xlsx`, Tablero Global, Buzón Único, Modo Cama Plana, Dropzone/`Ctrl+V`, `Ctrl+K`, Captura HIS Web, verificación Ed25519 real (0% RSA), CSP3 Nonce y **221/221 escenarios forenses PASS** en CI Git SHA-256.
 
 ## v7.9 — Cero Subcarpetas: Buzón Único, Modo Cama Plana, Dropzone Global + Ctrl+V, Buscador Ctrl+K y Captura 1-Clic HIS Web (212/212 PASS)
 - **Característica #1 — Buzón Único del Turno (`Buzon_HC/` + Bandeja 1-Clic · `10b_quick_access_v81.py`):**
